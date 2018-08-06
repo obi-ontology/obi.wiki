@@ -1,5 +1,5 @@
 * **[Home](Home)**
-* **[Core Class Definitions](Core_Class_Definitions)**
+* **[Core Class Definitions](Core Class Definitions)**
 * **[Extended Class Definitions](Extended_Class_Definitions)**
 * **[Example Use Cases](Example_Use_Cases)**
 * **[Implementation and Development Notes](Implementation_and_Development_Notes)**
