@@ -2,7 +2,7 @@ We here provide a *User Manual* designed to explain the core functionality of OB
 
 This builds on information presented in the core OBI paper: 
 
-> Bandrowski A, Brinkman R, Brochhausen M, Brush MH, Bug B, et al. (2016) The Ontology for Biomedical Investigations. PLOS ONE 11(4): e0154556. [doi](https://doi.org/10.1371/journal.pone.0154556)
+> Bandrowski A, Brinkman R, Brochhausen M, Brush MH, Bug B, et al. (2016) The Ontology for Biomedical Investigations. PLOS ONE 11(4): e0154556. [\[doi\]](https://doi.org/10.1371/journal.pone.0154556)
 
 # Basic Documentation
 
