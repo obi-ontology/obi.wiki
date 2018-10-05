@@ -1,1 +1,67 @@
-Placeholder for value specification descriptions.
+### DRAFT
+
+OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions. OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
+
+In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
+
+Topics:
+
+* [Introduction](#introduction)
+* [Data Types](#data-type)
+   * [String](#string)
+   * [Categorical](#categorical)
+      * As string datatype
+      * As anyURI datatype
+      * Boolean
+      * Ordinal
+   * [Numeric](#numeric)
+      * [Decimal](#decimal)
+      * [Integer](#integer)
+      * [Float](#float)
+      * [Units](#units)
+   * [Missing values and other metadata](#missing-values-and-other-metadata)
+
+
+### Introduction
+
+OBI has adopted IAO's **[Information Content Entity]()** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have [is about](http://purl.obolibrary.org/obo/IAO_0000136) object relations to other entities which define its "about-ness", for example, a "[minimal inhibitory concentration](http://purl.obolibrary.org/obo/OBI_0001514) 'is about' some [dose response curve](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[age since planting measurement datum](http://purl.obolibrary.org/obo/OBI_0001156) 'is about' some [Spermatophyta](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). (If the subject of a relation is a quality then one may see a sub-property of 'is about' called [is quality measurement of](http://purl.obolibrary.org/obo/IAO_0000221), for example "[length measurement datum](http://purl.obolibrary.org/obo/IAO_0000408) 'is quality measurement of' some [length](http://purl.obolibrary.org/obo/PATO_0000122)" ).
+
+The ICE **[data item](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  We call a singular data item a datum or **[value specification](http://purl.obolibrary.org/obo/OBI_0001933)** which usually has a **[has specified value](http://purl.obolibrary.org/obo/OBI_0002135)** data property relation that holds its literal value.
+
+[diagram]
+
+Previously in OBI a value specification and a measurement datum were considered separate classes, with datums often having a parallel value specification linked to them via the 'has value specification' object property. However, both were so similar in content - having values, units, and aboutness statements, that we are now considering that a measurement datum is a subclass of value specification, with the proviso that a measurement datum is the 'specified output of' some assay.  Similarly transformation, simulation and prediction datums are "specified output of" some data transformation process, simulation process, and prediction process, respectively (these terms are under consideration).
+
+### Value specifications vs data properties
+One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a 'has age' data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of 'age' and its subclasses - 'age since planting' etc. (In this view a data property is usually a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes.)
+
+[diagram]
+
+In the case where a value specification is about a few different things, we can express its primary about-ness using the **[specifies value of](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[mass value specification](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : 'specifies value of' some [mass](http://purl.obolibrary.org/obo/PATO_0000125)".
+
+[diagram]
+
+## Data Types
+
+### String
+
+### Categorical
+#### As string datatype
+#### As anyURI datatype
+#### Boolean
+#### Ordinal
+### Numeric
+#### Decimal
+#### Integer
+#### Float
+#### Units
+
+## Missing values and other metadata
+Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this in OWL is to have an instance of a value specification, but no 'has specified value' data property for it.
+
+Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
+
+The modelling task at hand may require the full complexity of a "pure" representation that preserves all information present in an observation, or a simpler representation that looses information may suffice.  For example, an experimental apparatus may include an error range along with an output datum; OBI doesn't currently provide an error range structure.
+
+***
+<sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
