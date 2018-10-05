@@ -47,9 +47,13 @@ One advantage of having value specifications is that they reduce the need for a 
 Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work. 
 
 ### String
-An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).
+An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).  
 
+[diagram]
 
+If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a regular expression.
+
+[diagram]
 
 ### Categorical
 #### As string datatype
