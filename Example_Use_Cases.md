@@ -7,3 +7,33 @@ Here we present a fully documented worked example from two subdomains.
 # Biobanking 
 
 *MARK TO DO*
+
+TURBO is more about patient demographics and findings that experimental results.  TURBO is also somewhat concerned with the design and objective of material and data processing steps.
+
+Would like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
+
+Representative TURBO data items:
+patient identifiers
+encounter identifiers
+encounter dates/age at time of donation
+height
+weight
+BMI
+gender/sex
+DOB
+diagnoses (ICD)
+tumor grades and cancer stages
+medications (free text or RxNorm terms)
+ethnicity/race
+
+Easy case:  How to model weights or heights, which may come out of a relational database in one form, and then get materialized in the graph in another form (most likely kg or cm)
+
+input: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
+
+
+
+
+
+
+
+
