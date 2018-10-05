@@ -13,18 +13,18 @@ TURBO is more about patient demographics and findings that experimental results.
 Would like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
 
 Representative TURBO data items:
-patient identifiers
-encounter identifiers
-encounter dates/age at time of donation
-height
-weight
-BMI
-gender/sex
-DOB
-diagnoses (ICD)
-tumor grades and cancer stages
-medications (free text or RxNorm terms)
-ethnicity/race
+* patient identifiers
+* encounter identifiers
+* encounter dates/age at time of donation
+* height
+* weight
+* BMI
+* gender/sex
+* DOB
+* diagnoses (ICD)
+* tumor grades and cancer stages
+* medications (free text or RxNorm terms)
+* ethnicity/race
 
 Easy case:  How to model weights or heights, which may come out of a relational database in one form, and then get materialized in the graph in another form (most likely kg or cm)
 
