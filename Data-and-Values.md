@@ -44,8 +44,12 @@ In the case where a value specification is about a few different things, we can 
 [diagram]
 
 ## Data Types
+Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work. 
 
 ### String
+An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).
+
+
 
 ### Categorical
 #### As string datatype
@@ -63,7 +67,7 @@ Data sources likely have a variety of ways to mark missing values. A food databa
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
 
-The modelling task at hand may require the full complexity of a "pure" representation that preserves all information present in an observation, or a simpler representation that looses information may suffice.  For example, an experimental apparatus may include an error range along with an output datum; OBI doesn't currently provide an error range structure.
+The modelling task at hand may require the full complexity of a "pure" representation that preserves all information present in an observation, or a simpler representation that looses information may suffice.  For example, an experimental apparatus may include an error range along with an output datum; OBI doesn't currently provide functionality for dealing with error ranges however.
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
