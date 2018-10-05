@@ -26,6 +26,12 @@ Representative TURBO data items:
 * medications (free text or RxNorm terms)
 * ethnicity/race
 
+TURBO native data properties... could some of these be value specifications?
+* has literal value
+* has Boolean value
+* has date value
+* has textual value... mostly for provenance
+
 Easy case:  How to model weights or heights, which may come out of a relational database in one form, and then get materialized in the graph in another form (most likely kg or cm)
 
 input: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
