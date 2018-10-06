@@ -53,14 +53,29 @@ Here a handful of the primitive datatypes from RDF which are used in OWL are dis
 ## String
 An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).  
 
+For example a US Zip Code is a string of 5 digits, stored as a string to allow for its Zip+4 extension. One could construct the following representation:
+
+    Class: 'string value specification'
+        subClassOf 'has specified value' some xsd:string
+    Class: 'postal code'
+        subClassOf 'string value specification'
+    Class: 'ZIP code'
+        subClassOf 'postal code'
+        subClassOf 'has specified value' some xsd:string[maxLength "5"^^xsd:integer]
+    Class: 'ZIP+4 code'
+        subClassOf 'postal code'
+        subClassOf 'has specified value' some xsd:string[maxLength "10"^^xsd:integer]
+
 [diagram]
 
-If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a regular expression.
-
-[diagram]
 
 ## Categorical
 ### As string datatype
+
+If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification can have a 'has specified value' component which enumerates the permitted strings in a regular expression.
+
+[diagram]
+
 ### As anyURI datatype
 ## Boolean
 ## Ordinal
@@ -71,11 +86,11 @@ If a string must conform to a smaller set of choices, and nothing more needs to 
 ### Units
 
 # Missing values and other metadata
-Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this in OWL is to have an instance of a value specification, but no 'has specified value' data property for it.
+Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
 
-The modelling task at hand may require the full complexity of a "pure" representation that preserves all information present in an observation, or a simpler representation that looses information may suffice.  For example, an experimental apparatus may include an error range along with an output datum; OBI doesn't currently provide functionality for dealing with error ranges however.
+OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
