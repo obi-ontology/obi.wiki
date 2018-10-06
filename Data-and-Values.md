@@ -62,11 +62,8 @@ For example a US Zip Code is a string of 5 digits, stored as a string to allow f
         subClassOf 'has specified value' some xsd:string
     Class: 'postal code'
         subClassOf 'string value specification'
-    Class: 'ZIP+4 code'
-        subClassOf 'postal code'
-        subClassOf 'has specified value' some xsd:string[maxLength "10"^^xsd:integer]
     Class: 'ZIP code'
-        subClassOf 'ZIP+4 code'
+        subClassOf 'postal code'
         subClassOf 'has specified value' some xsd:string[maxLength "5"^^xsd:integer]
 
 [diagram]
