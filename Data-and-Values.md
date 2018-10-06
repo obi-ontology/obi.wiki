@@ -1,7 +1,7 @@
 [//]: # (Please put comments like this one into the text to make your case)
 
 [//]: # (Added by Gully)
-Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` [IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030) 
+Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` \([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)\) of a variety of different types to denote measurements, parameters, and context-setting constant data, instrument settings, experimental design elements, statistics, and conclusions.   
 
 
 ### DRAFT
