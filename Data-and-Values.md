@@ -1,17 +1,3 @@
-[//]: # (Please put comments like this one into the text to make your case)
-
-[//]: # (Added by Gully)
-Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` \([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)\) of a variety of different types to denote measurements, parameters, and context-setting constant data, instrument settings, experimental design elements, statistics, and conclusions.   
-
-
-### DRAFT
-
-OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions. OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
-
-In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
-
-Topics:
-
 * [Introduction](#introduction)
 * [Data Types](#data-type)
    * [String](#string)
@@ -27,12 +13,11 @@ Topics:
       * [Units](#units)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
 
-
-### Introduction
+# Introduction
 
 OBI has adopted IAO's **[Information Content Entity](http://purl.obolibrary.org/obo/IAO_0000030)** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have [is about](http://purl.obolibrary.org/obo/IAO_0000136) object relations to other entities which define its _aboutness_, for example, a "[minimal inhibitory concentration](http://purl.obolibrary.org/obo/OBI_0001514) 'is about' some [dose response curve](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[age since planting measurement datum](http://purl.obolibrary.org/obo/OBI_0001156) 'is about' some [Spermatophyta](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the subject of an 'is about' relation is a quality then one may see an 'is about' sub-property called [is quality measurement of](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[length measurement datum](http://purl.obolibrary.org/obo/IAO_0000408) 'is quality measurement of' some [length](http://purl.obolibrary.org/obo/PATO_0000122)".
 
-The ICE **[data item](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **[value specification](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[has specified value](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value.
+The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **[value specification](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[has specified value](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value.
 
 [diagram]
 
@@ -44,15 +29,29 @@ A value specification's primary aboutness is expressed using the **[specifies va
 
 [diagram]
 
-### Value specifications vs data properties
+[//]: # (Please put comments like this one into the text to make your case)
+
+[//]: # (Added by Gully)
+Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` \([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)\) of a variety of different types to denote measurements, parameters, and context-setting constant data, instrument settings, experimental design elements, statistics, and conclusions.   
+
+We here provide guidelines for how to represent data in OBI. As a BFO-derived ontology, our focus is to provide a representation of reality, rather than a representation of a representation of reality. However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in the process of   , thins
+
+# Basic Implementation Issues: RDF, OWL, etc. 
+
+[//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
+OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
+
+In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
+
+# Value specifications vs data properties
 One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a 'has age' data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - 'age since planting' etc. (In this view a data property is usually a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes.)
 
 [diagram]
 
-## Data Types
+# Data Types
 Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work. 
 
-### String
+## String
 An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).  
 
 [diagram]
@@ -61,18 +60,18 @@ If a string must conform to a smaller set of choices, and nothing more needs to 
 
 [diagram]
 
-### Categorical
-#### As string datatype
-#### As anyURI datatype
-#### Boolean
-#### Ordinal
-### Numeric
-#### Decimal
-#### Integer
-#### Float
-#### Units
+## Categorical
+### As string datatype
+### As anyURI datatype
+## Boolean
+## Ordinal
+## Numeric
+### Decimal
+### Integer
+### Float
+### Units
 
-## Missing values and other metadata
+# Missing values and other metadata
 Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this in OWL is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
