@@ -1,3 +1,5 @@
+[//]: # (Please put comments like this one into the text to communicate with other OBI-ers)
+
 * [Introduction](#introduction)
 * [Data Types](#data-type)
    * [String](#string)
@@ -13,11 +15,10 @@
       * [Units](#units)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
 
-[//]: # (Could we use `blocks` to denote entities followed by their URIs in parantheses?)
-
 # Introduction
 
-OBI has adopted IAO's `Information Content Entity` ([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)) (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have [is about](http://purl.obolibrary.org/obo/IAO_0000136) object relations to other entities which define its _aboutness_, for example, a "[minimal inhibitory concentration](http://purl.obolibrary.org/obo/OBI_0001514) 'is about' some [dose response curve](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[age since planting measurement datum](http://purl.obolibrary.org/obo/OBI_0001156) 'is about' some [Spermatophyta](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the subject of an 'is about' relation is a quality then one may see an 'is about' sub-property called [is quality measurement of](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[length measurement datum](http://purl.obolibrary.org/obo/IAO_0000408) 'is quality measurement of' some [length](http://purl.obolibrary.org/obo/PATO_0000122)".
+[//]: # (Could we use `blocks` to denote entities followed by their URIs in parantheses?)
+OBI has adopted IAO's `Information Content Entity` ([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have [is about](http://purl.obolibrary.org/obo/IAO_0000136) object relations to other entities which define its _aboutness_, for example, a "[minimal inhibitory concentration](http://purl.obolibrary.org/obo/OBI_0001514) 'is about' some [dose response curve](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[age since planting measurement datum](http://purl.obolibrary.org/obo/OBI_0001156) 'is about' some [Spermatophyta](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the subject of an 'is about' relation is a quality then one may see an 'is about' sub-property called [is quality measurement of](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[length measurement datum](http://purl.obolibrary.org/obo/IAO_0000408) 'is quality measurement of' some [length](http://purl.obolibrary.org/obo/PATO_0000122)".
 
 The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **[value specification](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[has specified value](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value.
 
@@ -31,12 +32,8 @@ A value specification's primary aboutness is expressed using the **[specifies va
 
 [diagram]
 
-[//]: # (Please put comments like this one into the text to make your case)
 
-[//]: # (Added by Gully)
-Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` \([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)\) of a variety of different types to denote measurements, parameters, and context-setting constant data, instrument settings, experimental design elements, statistics, and conclusions.   
-
-We here provide guidelines for how to represent data in OBI. As a BFO-derived ontology, our focus is to provide a representation of reality, rather than a representation of a representation of reality. However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in the process of   , thins
+ However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in the process of   , thins
 
 # Basic Implementation Issues: RDF, OWL, etc. 
 
