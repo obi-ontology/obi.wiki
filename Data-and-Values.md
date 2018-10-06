@@ -105,8 +105,9 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
         subClassOf 'specifies value of' some `handedness` ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
 Currently under discussion is whether using 'specifies value of' is sufficient to point to the list or branch of terms that provide valid responses for the categorical value specification. For example, for 'handedness value specification', since handedness is a quality category, its sub-classes (left handedness, right handedness, ambidextrous handedness) would be eligible selections/values. 
-[//]: # This mechanism would require punning of ontology term classes as instances in order for the 'has specified value' data property to point to them?
-Currently OBI has a 'has category label' object property that links a `categorical measurement datum` class to a set or class of permissible terms (as shown in existing `handedness value specification` example).  An instance of a categorical measurement datum then also points to a single choice via 'has category label'. Maintaining this approach means that OBI should drop the 'has specified value' data property for categorical ontology value specifications.
+[//]: # (This mechanism would require punning of ontology term classes as instances in order for the 'has specified value' data property to point to them?)
+
+Currently OBI has a 'has category label' object property that links a `categorical measurement datum` class to a set or class of permissible terms (as shown in existing `handedness value specification` example).  An instance of a categorical measurement datum then also points to a single choice via 'has category label'. Maintaining this approach means that OBI would not use the 'has specified value' data property for categorical ontology value specifications.
 
 ## Boolean
 ## Ordinal
