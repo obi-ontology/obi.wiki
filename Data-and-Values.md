@@ -4,15 +4,16 @@
 * [Data Types](#data-type)
    * [String](#string)
    * [Categorical](#categorical)
-      * As string datatype
-      * As anyURI datatype
-      * Boolean
-      * Ordinal
+      * [Categorical string choice](#Categorical-string-choice)
+      * [Categorical ontology term choice](#Categorical-ontology-term-choice)
+      * [Boolean]()
+      * [Ordinal]()
    * [Numeric](#numeric)
       * [Decimal](#decimal)
       * [Integer](#integer)
       * [Float](#float)
       * [Units](#units)
+   * [Datetime](#datetime)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
 
 # Introduction
@@ -70,20 +71,39 @@ For example a US Zip Code is a string of 5 digits, stored as a string to allow f
 
 
 ## Categorical
-### As string datatype
+
+A categorical value specification is a flat list or hierarchic tree structure containing a finite number of choices. Here we provide for choices whose values are either strings or xsd:anyURI references to ontology terms.
+
+    Class: 'categorical value specification'
+    Class: 'categorical string value specification'
+        subClassOf 'categorical value specification'
+        subClassOf 'has specified value' some xsd:string
+    Class: 'categorical ontology value specification'
+        subClassOf 'categorical value specification'
+        subClassOf 'has specified value' some xsd:anyURI
+
+### Categorical string choice
 
 If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification has a 'has specified value' component which uses a regular expression to enumerate the permitted strings.
 
 For example, an "E-coli K antigen value specification" can be represented as:
 
     Class: 'E-coli K antigen value specification'
-        subClassOf: 'string value specification'
-        subClassOf: 'specifies value of' some 'K antigen'
-        subClassOf: 'has specified value' some xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
+        subClassOf 'categorical string value specification'
+        subClassOf 'specifies value of' some 'K antigen'
+        subClassOf 'has specified value' some xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
 
 [diagram]
 
-### As anyURI datatype
+### Categorical ontology term choice
+
+Categorical choice lists or trees of ontology terms have an xsd:anyURI datatype since a selection is an ontology URI.  For example, handedness quality could be captured by:
+
+    Class: 'handedness value specification'
+        subClassOf 'categorical ontology value specification'
+        subClassOf 'specifies value of' some 
+
+
 ## Boolean
 ## Ordinal
 ## Numeric
@@ -91,6 +111,7 @@ For example, an "E-coli K antigen value specification" can be represented as:
 ### Integer
 ### Float
 ### Units
+## Datetime
 
 # Missing values and other metadata
 Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
