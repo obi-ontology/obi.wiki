@@ -33,7 +33,7 @@ A value specification's primary aboutness is expressed using the **[specifies va
 [diagram]
 
 
- However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in the process of   , thins
+ However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
 
 # Basic Implementation Issues: RDF, OWL, etc. 
 
