@@ -72,7 +72,14 @@ For example a US Zip Code is a string of 5 digits, stored as a string to allow f
 ## Categorical
 ### As string datatype
 
-If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification can have a 'has specified value' component which enumerates the permitted strings in a regular expression.
+If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification has a 'has specified value' component which uses a regular expression to enumerate the permitted strings.
+
+For example, an "E-coli K antigen value specification" can be represented as:
+
+    Class: 'E-coli K antigen value specification'
+        subClassOf: 'string value specification'
+        subClassOf: 'specifies value of' some 'K antigen'
+        subClassOf: 'has specified value' some xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
 
 [diagram]
 
