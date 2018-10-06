@@ -1,3 +1,9 @@
+[//]: # (Please put comments like this one into the text to make your case)
+
+[//]: # (Added by Gully)
+Clearly, experimental work hinges around data, descriptions of experimental context, and experimental observations. Within the language of OBI, we express these elements as `Information Content Entities` [IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030) 
+
+
 ### DRAFT
 
 OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions. OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
