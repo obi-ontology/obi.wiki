@@ -6,8 +6,8 @@
    * [Categorical](#categorical)
       * [Categorical string choice](#Categorical-string-choice)
       * [Categorical ontology term choice](#Categorical-ontology-term-choice)
-      * [Boolean]()
-      * [Ordinal]()
+      * [Boolean](#boolean)
+      * [Ordinal](#ordinal)
    * [Numeric](#numeric)
       * [Decimal](#decimal)
       * [Integer](#integer)
@@ -18,8 +18,6 @@
 
 # Introduction
 
-[//]: # (Could we use `blocks` to denote entities followed by their URIs in parantheses?)
-[//]: # (damion says: sounds fine!)
 OBI has adopted IAO's **`Information Content Entity`** ([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **`is about`** ([IAO_0000136](http://purl.obolibrary.org/obo/IAO_0000136)) object relations to other entities which define its _aboutness_, for example, a "`minimal inhibitory concentration` ([OBI_0001514](http://purl.obolibrary.org/obo/OBI_0001514)) `is about` some `dose response curve` ([OBI_0001172](http://purl.obolibrary.org/obo/OBI_0001172))"; an "`age since planting measurement datum` ([OBI_0001156](http://purl.obolibrary.org/obo/OBI_0001156)) `is about` some `Spermatophyta` ([NCBITaxon_58024](http://purl.obolibrary.org/obo/NCBITaxon_58024))" (among other things). If the subject of an `is about` relation is a quality then one may see an `is about` sub-property called `is quality measurement of` ([IAO_0000221](http://purl.obolibrary.org/obo/IAO_0000221)) used, for example "`length measurement datum` ([IAO_0000408](http://purl.obolibrary.org/obo/IAO_0000408)) `is quality measurement of` some `length` ([PATO_0000122](http://purl.obolibrary.org/obo/PATO_0000122))".
 
 The `Information Content Entity` **`data item`** ([IAO_0000027](http://purl.obolibrary.org/obo/IAO_0000027)) class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **`value specification`** [OBI_0001933](http://purl.obolibrary.org/obo/OBI_0001933)) (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **`has specified value`** ([OBI_0002135](http://purl.obolibrary.org/obo/OBI_0002135)) data property that holds its literal value.
