@@ -13,6 +13,7 @@
       * [Integer](#integer)
       * [Float](#float)
       * [Units](#units)
+   * [Duration](#duration)
    * [Datetime](#datetime)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
 
