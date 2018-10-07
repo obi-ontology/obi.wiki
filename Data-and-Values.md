@@ -67,7 +67,7 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 
 [diagram]
 
-String length constraints can be set via length, minLength and maxLength parameters, e.g. "xsd:string[length "5"^^xsd:integer].  [Regular expressions](https://www.regular-expressions.info/xml.html) are supported to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.
+String length constraints can be set via "length", "minLength" and "maxLength" parameters, e.g. "xsd:string[length "5"^^xsd:integer].  A "pattern" parameter supports [regular expression](https://www.regular-expressions.info/xml.html) syntax to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.
 
 ## Categorical
 
@@ -96,7 +96,7 @@ For example, an "E-coli K antigen value specification" can be represented as:
 
 [diagram]
 
-This allows a reasoner to call an instance of `E-coli K antigen value specification` that `has specified value` 'K17a' unsatisfiable.
+This allows a reasoner to call unsatisfiable an instance of `E-coli K antigen value specification` that `has specified value` 'K17a'.
 
 One can potentially leave the `has specified value` axiom out, in which case validation enforcement would need to occur elsewhere.
 
@@ -108,19 +108,17 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
         subClassOf 'categorical ontology value specification'
         subClassOf 'has specified value' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
-However, this is not permitted in OWL since `has specified value` data property can only have a literal target. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
+However, this is not permitted in OWL since `has specified value` data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
     Class: 'handedness value specification'
         subClassOf 'categorical ontology value specification'
         subClassOf 'specifies value of' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
-Now an instance of `handedness value specification` can have a `specifies value of` axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be punned since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and these are not native to the PATO ontology that the classes are hosted in. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name).
+Now an instance of `handedness value specification` can have a `specifies value of` axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be punned since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes are hosted in. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name).
 
 [//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
 
-An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical ontology value specification` for enumerating categorical choices. OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then uses `has category label` to point to a single choice. 
-
-However, categorical ontology value specifications inextricably refer to what they are about when `specifies value of` is used. A simplified model would shift the burden of choice enumeration directly to value specification.
+An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical ontology value specification` for enumerating categorical choices. Previously OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then points to a choice using `has category label` in the same way that the 'specifies value of' object property is used. Both relations inextricably refer to what they are about. A simplified model could shift the burden of choice enumeration directly to value specification.
 
 ## Boolean
 ## Ordinal
