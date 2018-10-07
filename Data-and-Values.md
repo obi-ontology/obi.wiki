@@ -147,7 +147,7 @@ Value specifications for date and time durations or intervals are generally hand
         subClassOf 'duration value specification'
         subClassOf 'has measurement unit label' only (year or month or day or hour)
 
-[//]: (Damion's note: Durations are differences in time calculated between two events, and so are equally about each event. Currently OBI does not formalize this.)
+[//]: # (Damion's note: Durations are differences in time calculated between two events, and so are equally about each event. Currently OBI does not formalize this.)
 
 ## Datetime
 
@@ -172,14 +172,18 @@ Other metadata may need to be marked e.g. how to deal with: “In some cases, a 
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
-
 ***
 References: https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src/examples/development/data-prototype.pdf
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
+
 <sup>2</sup>https://github.com/HajoRijgersberg/OM
+
 <sup>3</sup>http://qudt.org/
+
 <sup>4</sup>https://www.w3.org/2001/sw/BestPractices/OEP/Time-Ontology
+
 <sup>5</sup>https://www.w3.org/TR/owl-time/
+
 <sup>6</sup>https://ciqual.anses.fr/cms/sites/default/files/inline-files/TableCiqual2017_XML_docENG.pdf
