@@ -67,7 +67,7 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 
 [diagram]
 
-[Regular expressions](https://www.regular-expressions.info/xml.html) are supported to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {count}" components.
+[Regular expressions](https://www.regular-expressions.info/xml.html) are supported to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.
 
 ## Categorical
 
