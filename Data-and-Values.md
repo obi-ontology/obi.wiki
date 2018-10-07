@@ -57,7 +57,7 @@ Here a handful of the primitive datatypes from RDF which are used in OWL are dis
 ## String
 An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).  
 
-For example a US Zip Code is a string of 5 digits, stored as a string to allow for its Zip+4 extension. One could construct the following representation:
+For example a US Zip Code is a string of 5 digits (stored as a string to anticipate compatibility with its Zip+4 extension). One could construct the following representation:
 
     Class: 'string value specification'
         subClassOf 'has specified value' some xsd:string
@@ -65,10 +65,11 @@ For example a US Zip Code is a string of 5 digits, stored as a string to allow f
         subClassOf 'string value specification'
     Class: 'ZIP code'
         subClassOf 'postal code'
-        subClassOf 'has specified value' some xsd:string[maxLength "5"^^xsd:integer]
+        subClassOf 'has specified value' some xsd:string[pattern "[0-9]{5}"]
 
 [diagram]
 
+[Regular expressions](https://www.regular-expressions.info/xml.html) are supported to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {count}" components.
 
 ## Categorical
 
@@ -105,15 +106,15 @@ One can potentially leave the `has specified value` axiom out, in which case val
 
 Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) essentially have an xsd:anyURI datatype since a selection is an ontology URI. However, there are some complications that arise, which the following example will explore.  We could try to capture a "handedness" quality with:
 
-    Class: `handedness value specification`
-        subClassOf `categorical ontology value specification`
-        subClassOf `has specified value` only **`handedness`** ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+    Class: 'handedness value specification'
+        subClassOf 'categorical ontology value specification'
+        subClassOf 'has specified value' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
 However, this is not permitted in OWL since `has specified value` data property can only have a literal target. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
-    Class: `handedness value specification`
-        subClassOf `categorical ontology value specification`
-        subClassOf 'specifies value of' only `handedness` ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+    Class: 'handedness value specification'
+        subClassOf 'categorical ontology value specification'
+        subClassOf 'specifies value of' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
 Now an instance of `handedness value specification` can have a `specifies value of` axiom pointing to a `handedness` Class instance. Awkwardly, this requires all `handedness` selections to be punned since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and these are not native to the PATO ontology that the classes are hosted in. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name).
 
