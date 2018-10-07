@@ -131,9 +131,26 @@ The xml:decimal datatype forms the general basis of more specific integer and fl
 ### Float
 
 ### Units
+OBI uses the `has measurement unit label` ([IAO_0000039](http://purl.obolibrary.org/obo/IAO_0000039)) relation to pair numeric scalar parameters with related units.  The [Units of Measurement Ontology](https://github.com/bio-ontology-research-group/unit-ontology) (UO) is the default unit ontology the OBOFoundry community uses, although there are other options<sup>2,3</sup> too. (It is left to a unit ontology to express the base units of the International System of Units, as well as compound units that have numerators and denominators needed within the community.)
+
+A value specification can select at a general level all the permissible units which underlying value specifications and their instances must conform to.
+
+## Duration
+Value specifications for date and time durations or intervals are generally handled by decimal value specifications with one or more time units attached to them. This allows for decimal fraction amounts, e.g. 2.5 days. An 'age since birth' value specification could be:
+
+    Class: 'duration value specification'
+        subClassOf 'value specification'
+        subClassOf 'specifies value of' only xsd:decimal
+
+    Class: 'age since birth value specification'
+        subClassOf 'duration value specification'
+        subClassOf 'has measurement unit label' only (year or month or day or hour)
+
+[//]: (Damion's note: Durations are differences in time calculated between two events, and so are equally about each event. Currently OBI does not formalize this.)
 
 ## Datetime
-Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http://www.datypic.com/sc/xsd11/t-xsd_date.html), [xsd:datetime](http://www.datypic.com/sc/xsd11/t-xsd_dateTime.html) (format [-]CCYY-MM-DDThh:mm:ss.sss[Z|(+|-)hh:mm] according to the ISO 8601 standard) and xsd:dateTimeStamp (format CCYY-MM-DDThh:mm:ss.sss(Z|(+|-)hh:mm), i.e. time zone required) into its reasoning specification.  A Gregorian calendar 24 hour clock instant of time is used, and will be compared down to the second and timezone offset for xsd:dateTime/Stamp formats. 
+
+Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http://www.datypic.com/sc/xsd11/t-xsd_date.html), [xsd:datetime](http://www.datypic.com/sc/xsd11/t-xsd_dateTime.html) (format [-]CCYY-MM-DDThh:mm:ss.sss[Z|(+|-)hh:mm] according to the ISO 8601 standard) and [xsd:dateTimeStamp](http://www.datypic.com/sc/xsd11/t-xsd_dateTimeStamp.html) (format CCYY-MM-DDThh:mm:ss.sss(Z|(+|-)hh:mm), i.e. time zone required) into its reasoning specification.  A Gregorian calendar 24 hour clock instant of time is used, and will be compared down to the second and timezone offset for xsd:dateTime/Stamp formats. 
 
     Class: 'date value specification'
         subClassOf 'value specification'
@@ -145,10 +162,10 @@ Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http:/
 
 Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on OWL's equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
 
-If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>2,3</sup> may suffice. 
+If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>4,5</sup> may suffice. 
 
 # Missing values and other metadata
-Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>4</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
+Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>6</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
 
@@ -160,6 +177,8 @@ References: https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
-<sup>2</sup>https://www.w3.org/2001/sw/BestPractices/OEP/Time-Ontology
-<sup>3</sup>https://www.w3.org/TR/owl-time/
-<sup>4</sup>https://ciqual.anses.fr/cms/sites/default/files/inline-files/TableCiqual2017_XML_docENG.pdf
+<sup>2</sup>https://github.com/HajoRijgersberg/OM
+<sup>3</sup>http://qudt.org/
+<sup>4</sup>https://www.w3.org/2001/sw/BestPractices/OEP/Time-Ontology
+<sup>5</sup>https://www.w3.org/TR/owl-time/
+<sup>6</sup>https://ciqual.anses.fr/cms/sites/default/files/inline-files/TableCiqual2017_XML_docENG.pdf
