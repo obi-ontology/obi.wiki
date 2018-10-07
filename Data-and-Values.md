@@ -36,11 +36,12 @@ A value specification's primary aboutness is expressed using the **[specifies va
 
 However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
 
-[//]: # damion notes: This suggests that measurement datums/value specifications are allowed to reference the things they are about to 1 degree, but their axioms shouldn't be building descriptions of what they are about to any greater degree? The vagueness of this descriptive threshold is challenging my thinking.
+[//]: # (damion notes: This suggests that measurement datums/value specifications are allowed to reference the things they are about to 1 degree, but the things they are about shouldn't be relying on information content entities as differentiae.)
  
 # Basic Implementation Issues: RDF, OWL, etc. 
 
 [//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
+
 OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
 
 In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
