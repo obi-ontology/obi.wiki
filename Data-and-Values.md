@@ -122,15 +122,21 @@ An underlying issue under discussion is about the most appropriate location - `c
 
 ## Boolean
 ## Ordinal
+
 ## Numeric
+The xml:decimal datatype forms the general basis of more specific integer and float number types
+
 ### Decimal
 ### Integer
 ### Float
+
 ### Units
+
 ## Datetime
+Of XML's native date/time datatypes OWL has currently adopted xsd:date, xsd:datetime and xsd:dateTimeStamp into its reasoning specification (values formatted as [-]CCYY-MM-DDThh:mm:ss[Z|(+|-)hh:mm] according to the ISO 8601 standard).  A 24 hour clock Gregorian calendar instant of time, and will be compared down to the second and timezone offset. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on OWL's equality test, so one would need to ensure that the remainder of the datetime values were the same (zero'ed out for example) in order for an equality constraint to succeed. See [here](https://www.w3.org/TR/owl-time/) for more information on time in OWL.
 
 # Missing values and other metadata
-Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
+Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>2</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
 
@@ -142,3 +148,4 @@ References: https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
+<sup>2</sup>https://ciqual.anses.fr/cms/sites/default/files/inline-files/TableCiqual2017_XML_docENG.pdf
