@@ -127,6 +127,8 @@ An underlying issue under discussion is about the most appropriate location - `c
 ## Numeric
 The xml:decimal datatype forms the general basis of more specific integer and float number types
 
+OBI currently does not provide functionality for dealing with numeric precision or error range. 
+
 ### Decimal
 ### Integer
 ### Float
@@ -169,8 +171,6 @@ If a more complex model of date/time is required, the "Time Ontology in OWL"<sup
 Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>6</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
-
-OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
 ***
 References: https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src/examples/development/data-prototype.pdf
