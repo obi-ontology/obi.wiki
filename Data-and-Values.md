@@ -140,5 +140,9 @@ Other metadata may need to be marked e.g. how to deal with: “In some cases, a 
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
+
+***
+References: https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src/examples/development/data-prototype.pdf
+
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
