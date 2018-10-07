@@ -20,23 +20,23 @@
 
 [//]: # (Could we use `blocks` to denote entities followed by their URIs in parantheses?)
 [//]: # (damion says: sounds fine!)
-OBI has adopted IAO's `Information Content Entity` ([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have `is about` ([IAO_0000136](http://purl.obolibrary.org/obo/IAO_0000136)) object relations to other entities which define its _aboutness_, for example, a "`minimal inhibitory concentration` ([OBI_0001514](http://purl.obolibrary.org/obo/OBI_0001514)) `is about` some `dose response curve` ([OBI_0001172](http://purl.obolibrary.org/obo/OBI_0001172))"; an "`age since planting measurement datum` ([OBI_0001156](http://purl.obolibrary.org/obo/OBI_0001156)) `is about` some `Spermatophyta` ([NCBITaxon_58024](http://purl.obolibrary.org/obo/NCBITaxon_58024))" (among other things). If the subject of an `is about` relation is a quality then one may see an `is about` sub-property called `is quality measurement of` ([IAO_0000221](http://purl.obolibrary.org/obo/IAO_0000221)) used, for example "`length measurement datum` ([IAO_0000408](http://purl.obolibrary.org/obo/IAO_0000408)) `is quality measurement of` some `length` ([PATO_0000122](http://purl.obolibrary.org/obo/PATO_0000122))".
+OBI has adopted IAO's **`Information Content Entity`** ([IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **`is about`** ([IAO_0000136](http://purl.obolibrary.org/obo/IAO_0000136)) object relations to other entities which define its _aboutness_, for example, a "`minimal inhibitory concentration` ([OBI_0001514](http://purl.obolibrary.org/obo/OBI_0001514)) `is about` some `dose response curve` ([OBI_0001172](http://purl.obolibrary.org/obo/OBI_0001172))"; an "`age since planting measurement datum` ([OBI_0001156](http://purl.obolibrary.org/obo/OBI_0001156)) `is about` some `Spermatophyta` ([NCBITaxon_58024](http://purl.obolibrary.org/obo/NCBITaxon_58024))" (among other things). If the subject of an `is about` relation is a quality then one may see an `is about` sub-property called `is quality measurement of` ([IAO_0000221](http://purl.obolibrary.org/obo/IAO_0000221)) used, for example "`length measurement datum` ([IAO_0000408](http://purl.obolibrary.org/obo/IAO_0000408)) `is quality measurement of` some `length` ([PATO_0000122](http://purl.obolibrary.org/obo/PATO_0000122))".
 
-The `Information Content Entity` **`data item`** ([IAO_0000027](http://purl.obolibrary.org/obo/IAO_0000027) class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **`value specification`** [OBI_0001933](http://purl.obolibrary.org/obo/OBI_0001933)) (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **`has specified value`** ([OBI_0002135](http://purl.obolibrary.org/obo/OBI_0002135)) data property that holds its literal value.
+The `Information Content Entity` **`data item`** ([IAO_0000027](http://purl.obolibrary.org/obo/IAO_0000027)) class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human response.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **`value specification`** [OBI_0001933](http://purl.obolibrary.org/obo/OBI_0001933)) (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **`has specified value`** ([OBI_0002135](http://purl.obolibrary.org/obo/OBI_0002135)) data property that holds its literal value.
 
 [diagram]
 
-Previously in OBI a value specification and a measurement datum were considered separate classes, with datums often having a parallel value specification linked to them via the 'has value specification' object property. However, because both are so similar in content - capable of having value, unit, and aboutness axioms, it appears that - and this is under discussion - a measurement datum appears well situated as a subclass of value specification, with the differentiae that a measurement datum is the 'specified output of' some assay. Similarly transformation, simulation and prediction datums are value specifications that are "specified output of" some data transformation process, simulation process, and prediction process, respectively (these terms are under consideration).
+OBI also has a `measurement datum` ([IAO_0000109](http://purl.obolibrary.org/obo/IAO_0000109)) class intended to name the data item outputs of an assay while avoiding their value specification details. In OBI measurement datums and value specifications have been considered independent classes, with measurement datums (or any ICE term) allowed a parallel value specification via the `has value specification` ([OBI_0001938](http://purl.obolibrary.org/obo/OBI_0001938)) object property. Thus an `age measurement datum` would be linked to a decimal number value specification.  However, because both are so similar in content - capable of having value, unit, and aboutness axioms, it appears that - and this is under discussion - a measurement datum appears well situated as a subclass of value specification, with the differentiae that a measurement datum is the 'specified output of' some assay. Similarly transformation, simulation and prediction datums are value specifications that are "specified output of" some data transformation process, simulation process, and prediction process, respectively (these terms are under consideration).
 
 Many assays can output the same value specification, for example the age of a tree in years since planting can be calculated or estimated by tree ring count, carbon 14 analysis, planting date, height etc. Although the process that output a value specification might not be known or formalized in ontology, it may be trusted enough for use in analysis. Consequently a value specification class about age or any other ICE can stand alone, but of course is enriched by `output of` ([RO_0002353](http://purl.obolibrary.org/obo/RO_0002353)) relations to the process(es) that generated it, and in that case, is provided with a context that has implications for what it is about.
 
-A value specification's primary aboutness is expressed using the **[specifies value of](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[mass value specification](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : 'specifies value of' some [mass](http://purl.obolibrary.org/obo/PATO_0000125)". In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components.  For example "eye color" is primarily about color - that is the datatype and primary constraint on what is being reported, but secondarily about the body part and organism being observed.  An anonymous axiom of "type color and 'is quality of' eye and 'is about' George123" could be referenced. 
+A value specification's primary aboutness is expressed using the **[specifies value of](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[mass value specification](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : 'specifies value of' some [mass](http://purl.obolibrary.org/obo/PATO_0000125)". In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component given as the primary type.  For example "eye color" is primarily about color - that is the datatype and primary constraint on what is being reported, but secondarily about the body part and organism being observed.  An anonymous axiom of "type color and 'is quality of' eye and 'is about' George123" could be referenced. 
 
 [diagram]
 
 However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
 
-[//]: # (damion notes: Can we say that this suggests that measurement datums/value specifications are allowed to reference the things they are about to 1 degree, but the things they are about shouldn't be relying on information content entities as differentiae.)
+[//]: # (damion notes: Can we say that this suggests that measurement datums and value specifications are allowed to reference the things they are about to 1 degree, but the things they are about shouldn't be relying on information content entities as differentiae? )
  
 # Basic Implementation Issues: RDF, OWL, etc. 
 
@@ -78,37 +78,50 @@ A categorical value specification is a flat list or hierarchic tree structure co
 
     Class: 'categorical string value specification'
         subClassOf 'categorical value specification'
-        subClassOf 'has specified value' some xsd:string
+        subClassOf 'has specified value' only xsd:string
 
     Class: 'categorical ontology value specification'
         subClassOf 'categorical value specification'
-        subClassOf 'has specified value' some xsd:anyURI
+        subClassOf 'specifies value of' only owl:Thing
 
 ### Categorical string choice
 
-If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification has a 'has specified value' component which uses a regular expression to enumerate the permitted strings.
+If a string must conform to a smaller set of choices, and nothing more needs to be axiomatized about each choice, then this can be accomplished with a value specification that is both string and categorical.  The value specification has a 'has specified value' component which uses a regular expression to enumerate the permitted strings. Note that in this approach one cannot easily provide other information (label, description) about choice in a user interface.
 
 For example, an "E-coli K antigen value specification" can be represented as:
 
     Class: 'E-coli K antigen value specification'
         subClassOf 'categorical string value specification'
         subClassOf 'specifies value of' some 'K antigen'
-        subClassOf 'has specified value' some xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
+        subClassOf 'has specified value' only xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
 
 [diagram]
 
+This allows a reasoner to call an instance of `E-coli K antigen value specification` that `has specified value` 'K17a' unsatisfiable.
+
+One can potentially leave the `has specified value` axiom out, in which case validation enforcement would need to occur elsewhere.
+
 ### Categorical ontology term choice
 
-Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) have an xsd:anyURI datatype since a selection is an ontology URI.  For example, handedness quality could be captured by:
+Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) essentially have an xsd:anyURI datatype since a selection is an ontology URI. However, there are some complications that arise, which the following example will explore.  We could try to capture a "handedness" quality with:
 
-    Class: 'handedness value specification'
-        subClassOf 'categorical ontology value specification'
-        subClassOf 'specifies value of' some `handedness` ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+    Class: `handedness value specification`
+        subClassOf `categorical ontology value specification`
+        subClassOf `has specified value` only **`handedness`** ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
 
-Currently under discussion is whether using 'specifies value of' is sufficient to point to the list or branch of terms that provide valid responses for the categorical value specification. For example, for 'handedness value specification', since handedness is a quality category, its sub-classes (left handedness, right handedness, ambidextrous handedness) would be eligible selections/values. 
-[//]: # (This mechanism would require punning of ontology term classes as instances in order for the 'has specified value' data property to point to them?)
+However, this is not permitted in OWL since `has specified value` data property can only have a literal target. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
-Currently OBI has a 'has category label' object property that links a `categorical measurement datum` class to a set or class of permissible terms (as shown in existing `handedness value specification` example).  An instance of a categorical measurement datum then also points to a single choice via 'has category label'. Maintaining this approach means that OBI would not use the 'has specified value' data property for categorical ontology value specifications.
+    Class: `handedness value specification`
+        subClassOf `categorical ontology value specification`
+        subClassOf 'specifies value of' only `handedness` ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+
+Now an instance of `handedness value specification` can have a `specifies value of` axiom pointing to a `handedness` Class instance. Awkwardly, this requires all `handedness` selections to be punned since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and these are not native to the PATO ontology that the classes are hosted in. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name).
+
+[//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
+
+An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical ontology value specification` for enumerating categorical choices. OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then uses `has category label` to point to a single choice. 
+
+However, categorical ontology value specifications inextricably refer to what they are about when `specifies value of` is used. A simplified model would shift the burden of choice enumeration directly to value specification.
 
 ## Boolean
 ## Ordinal
