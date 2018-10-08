@@ -105,7 +105,7 @@ For example, an "E-coli K antigen value specification" can be represented as:
 
 [diagram]
 
-This allows a reasoner to call unsatisfiable an instance of `E-coli K antigen value specification` that `has specified value` 'K17a'.
+This allows a reasoner to raise the unsatisfiable alarm when an instance of `E-coli K antigen value specification`  `has specified value` 'K17a'.
 
 One can potentially leave the `has specified value` axiom out, in which case validation enforcement would need to occur outside the OWL reasoning context.
 
