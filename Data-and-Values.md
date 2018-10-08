@@ -168,7 +168,7 @@ Here the pH acidity scale is effectively characterized as a decimal between 0.0 
         subClassOf 'decimal value specification'
         subClassOf 'has measurement unit label' only 'pH' 
         subClassOf 'specifies value of' only 'pH measurement'
-        subClassOf 'has specified value' only xsd:decimal[>=0, <=14 ]))
+        subClassOf 'has specified value' only xsd:decimal[ >=0, <=14 ]))
 
 Note that the Protege axiom editor can be very fussy about exactly how the >,>=,<,<= comparators are positioned with spaces with respect to brackets and numbers.
 
@@ -184,7 +184,7 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'integer value specification'
         subClassOf 'has measurement unit label' only 'millimeter' 
         subClassOf 'specifies value of' only 'MIC value'
-        subClassOf 'has specified value' only xsd:positiveInteger[> "5"^^xsd:positiveInteger , < "100"^^xsd:positiveInteger]
+        subClassOf 'has specified value' only xsd:positiveInteger[ >5 ,< 100]
 
 #### Float
 
