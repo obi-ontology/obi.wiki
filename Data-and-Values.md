@@ -192,9 +192,9 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'decimal value specification'
         subClassOf 'has specified value' only xsd:float
 
-    Class 'MIC dillution measurement specification'
+    Class 'MIC dilution measurement specification'
         subClassOf 'float value specification'
-        subClassOf 'has measurement unit label' only 'millimeter' 
+        subClassOf 'has measurement unit label' only ('milligram per liter' or 'microgram per milliliter')
         subClassOf 'specifies value of' only 'MIC value'
         subClassOf 'has specified value' only xsd:float[ >=0.01f ,<= 2048.0f]
 
