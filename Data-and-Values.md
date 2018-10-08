@@ -74,7 +74,7 @@ String length constraints can be set via "length", "minLength" and "maxLength" p
     Class: 'email address specification'
         subClassOf 'string value specification'
         subClassOf 'specifies value of' some 'email address'
-        subClassOf 'has specified value' some xsd:string[pattern "[0-9]{5}"]
+        subClassOf 'has specified value' some xsd:string[pattern "[A-Za-z0-9_\.]+\@[A-Za-z\.]+"]
 
 
 ## Categorical
