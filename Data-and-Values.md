@@ -184,7 +184,9 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'integer value specification'
         subClassOf 'has measurement unit label' only 'millimeter' 
         subClassOf 'specifies value of' only 'MIC value'
-        subClassOf 'has specified value' only xsd:positiveInteger[ >5 ,< 100]
+        subClassOf 'has specified value' only xsd:integer[ >5 ,< 100]
+
+(OWL actually provides access to further subclasses of integer such as xsd:positiveInteger, but OBI does not currently have value specifications designated for them.)
 
 #### Float
 
