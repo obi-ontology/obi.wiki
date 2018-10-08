@@ -131,6 +131,8 @@ An underlying issue under discussion is about the most appropriate location - `c
 
 In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard `histologic grade according to AJCC 7th edition` ([OBI_0002205](http://purl.obolibrary.org/obo/OBI_0002205)). Here the class has instances which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes with their own hierarchic context. Comparison of data over time likely becomes more involved as the instances must be cross-referenced across standards versions.
 
+[//]: # (Slightly different from a boolean value specification below, a binary value specification is a categorical value specification with only two choices.)
+
 ## Boolean
 
 Under discussion is the formalization of a "boolean value specification" datatype that pertains to the presence
@@ -147,6 +149,7 @@ Each categorical value specification choice instance should be interpretable as 
 
 ## Ordinal
 
+[//]: # (It isn't easy in OWL to express order within a group of choices, except perhaps with a ranking data property within the group.)
 
 ## Numeric
 
@@ -159,7 +162,7 @@ OBI currently does not provide functionality for dealing with numeric precision 
     Class 'decimal value specification'
         subClassOf 'has specified value' only xsd:decimal
 
-Here the pH acidity scale is effectively characterized as a decimal between 0 and 14:
+Here the pH acidity scale is effectively characterized as a decimal between 0.0 and 14.0:
 
     Class 'ph value specification'
         subClassOf 'decimal value specification'
@@ -167,9 +170,31 @@ Here the pH acidity scale is effectively characterized as a decimal between 0 an
         subClassOf 'specifies value of' only 'pH measurement'
         subClassOf 'has specified value' only xsd:decimal[>=0, <=14 ]))
 
+Note that the Protege axiom editor can be very fussy about exactly how the >,>=,<,<= comparators are positioned with spaces with respect to brackets and numbers.
+
 #### Integer
 
+    Class 'integer value specification'
+        subClassOf 'has specified value' only xsd:integer
+        subClassOf 'decimal value specification'
+
+    Class 'MIC diffusion measurement specification'
+        subClassOf 'integer value specification'
+        subClassOf 'has measurement unit label' only 'millimeter' 
+        subClassOf 'specifies value of' only 'MIC value'
+        subClassOf 'has specified value' only xsd:positiveInteger[> "5"^^xsd:positiveInteger , < "100"^^xsd:positiveInteger]
+
 #### Float
+
+    Class 'float value specification'
+        subClassOf 'decimal value specification'
+        subClassOf 'has specified value' only xsd:float
+
+    Class 'MIC dillution measurement specification'
+        subClassOf 'float value specification'
+        subClassOf 'has measurement unit label' only 'millimeter' 
+        subClassOf 'specifies value of' only 'MIC value'
+        subClassOf 'has specified value' only xsd:float[ >=0.01f ,<= 2048.0f]
 
 
 ### Units
