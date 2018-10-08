@@ -60,23 +60,23 @@ An OWL data property can hold a string as a plain literal with an optional langu
 For example a US Zip Code is a string of 5 digits (stored as a string to anticipate compatibility with its Zip+4 extension). One could construct the following representation:
 
     Class: 'string value specification'
-        subClassOf 'has specified value' some xsd:string
+        subClassOf 'has specified value' only xsd:string
     Class: 'postal code'
         subClassOf 'string value specification'
     Class: 'ZIP code'
         subClassOf 'postal code'
-        subClassOf 'has specified value' some xsd:string[pattern "[0-9]{5}"]
+        subClassOf 'has specified value' only xsd:string[pattern "[0-9]{5}"]
 
 [diagram]
 
-String length constraints can be set via "length", "minLength" and "maxLength" parameters, e.g. "xsd:string[length "5"^^xsd:integer].  A "pattern" parameter supports [regular expression](https://www.regular-expressions.info/xml.html) syntax to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.  Thus we can express fairly well-validated email addresses:
+String length constraints can be set via "length", "minLength" and "maxLength" parameters, e.g. "xsd:string[length "5"^^xsd:integer].  A "pattern" parameter supports [regular expression](https://www.regular-expressions.info/xml.html) syntax to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.  Thus we can express fairly well-validated email addresses ([IAO_0000429](http://purl.obolibrary.org/obo/IAO_0000429)):
 
     Class: 'email address specification'
         subClassOf 'string value specification'
-        subClassOf 'specifies value of' some 'email address' ([IAO_0000429](http://purl.obolibrary.org/obo/IAO_0000429))
-        subClassOf 'has specified value' some xsd:string[pattern "[A-Za-z0-9]+([_.\-][A-Za-z0-9]+)*\@[A-Za-z0-9]+([.\-][A-Za-z0-9]+){1,3}"]
+        subClassOf 'specifies value of' only 'email address' 
+        subClassOf 'has specified value' only xsd:string[pattern "[A-Za-z0-9]+([_.\-][A-Za-z0-9]+)*\@[A-Za-z0-9]+([.\-][A-Za-z0-9]+){1,3}"]
 
-Note one quirk: the "@" character must be escaped or else pattern matching ignores remainder of string (i.e. "@" is interpreted as a language facet addition to the string).  Also more work is required to cover possible validation of [international / UTF-8 strings](https://www.regular-expressions.info/unicode.html).
+Note one quirk: In pattern matching, the "@" character must be escaped or else the remainder of test string is ignored (i.e. "@" is interpreted as a language facet addition to the string).  Also more work is required to cover possible validation of [international / UTF-8 strings](https://www.regular-expressions.info/unicode.html).
 
 ## Categorical
 
@@ -100,7 +100,7 @@ For example, an "E-coli K antigen value specification" can be represented as:
 
     Class: 'E-coli K antigen value specification'
         subClassOf 'categorical string value specification'
-        subClassOf 'specifies value of' some 'K antigen'
+        subClassOf 'specifies value of' only 'K antigen'
         subClassOf 'has specified value' only xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
 
 [diagram]
@@ -111,19 +111,19 @@ One can potentially leave the `has specified value` axiom out, in which case val
 
 ### Categorical ontology term choice
 
-Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) essentially have an xsd:anyURI datatype since a selection is an ontology URI. The aim here is to point to existing ontology class or instance identifiers within one's application ontology and/or imported from 3rd party ontologies as selections for a categorical variable. However, some complications arise which the following example will explore.  We could try to capture a "handedness" quality with:
+Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) essentially have an xsd:anyURI datatype since a selection is an ontology URI. The aim here is to point to existing ontology class or instance identifiers within one's application ontology and/or imported from 3rd party ontologies as selections for a categorical variable. However, some complications arise which the following example will explore.  We could try to capture a "handedness" ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) quality with:
 
     Class: 'handedness value specification'
         subClassOf 'categorical ontology value specification'
-        subClassOf 'has specified value' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+        subClassOf 'has specified value' only handedness 
 
-However, this is not permitted in OWL since `has specified value` data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
+However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
     Class: 'handedness value specification'
         subClassOf 'categorical ontology value specification'
-        subClassOf 'specifies value of' only handedness ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) 
+        subClassOf 'specifies value of' only handedness
 
-Now an instance of `handedness value specification` can have a `specifies value of` axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be "**punned**" since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes originate from. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name.  This preserves the same identifier for both class and individual).
+Now an instance of `handedness value specification` can have a **`specifies value of`** axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be "**punned**" since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes originate from. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name.  This preserves the same identifier for both class and individual).
 
 [//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
 
@@ -134,21 +134,22 @@ In a different approach, an OBI example using categorical value specification fo
 ## Boolean
 
 Under discussion is the formalization of a "boolean value specification" datatype that pertains to the presence
-or absence of a quality or categorical entity. Essentially any quality taken on its own can be treated as a boolean variable.  The information that an animal is characterized as a neonate, for example may be the focus of interest in a study even if a more comprehensive categorical value specification of its `developmental stage` ([EFO_0000399](http://www.ebi.ac.uk/efo/EFO_0000399)) could have been posed as a Likert scale.
+or absence of a quality or categorical entity. Essentially any quality taken on its own can be treated as a boolean variable.  The information that an animal is characterized as a neonate ([EFO_0001372](http://www.ebi.ac.uk/efo/EFO_0001372)), for example may be the focus of interest in a study even if a more comprehensive categorical value specification of its `developmental stage` ([EFO_0000399](http://www.ebi.ac.uk/efo/EFO_0000399)) could have been posed as a Likert scale.
 
     Class: 'boolean value specification'
-        subClassOf 'has specified value' some xsd:boolean
+        subClassOf 'has specified value' only xsd:boolean
 
     Class: 'neonate value specification'
         subClassOf 'boolean value specification'
-        subClassOf 'specifies value of' only 'neonate' ([EFO_0001372](http://www.ebi.ac.uk/efo/EFO_0001372)) 
+        subClassOf 'specifies value of' only 'neonate' 
 
-This suggests that each categorical value specification choice instance can be interpreted as a boolean too.
+Each categorical value specification choice instance should be interpretable as a boolean too.
 
 ## Ordinal
 
 
 ## Numeric
+
 The xml:decimal datatype forms the general basis of more specific integer and float datatypes. Some variables are inherently integers - countable things that can't meaningfully be fractions (water may best be described n decimal to handle portions like 1.5 cups, while basepairs are not meaningful as fractions. Any number type can be paired with a unit as described below.
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
@@ -156,13 +157,15 @@ OBI currently does not provide functionality for dealing with numeric precision 
 ### Decimal
 
     Class 'decimal value specification'
-        subClassOf 'has specified value' some xsd:decimal
+        subClassOf 'has specified value' only xsd:decimal
+
+Here the pH acidity scale is effectively characterized as a decimal between 0 and 14:
 
     Class 'ph value specification'
         subClassOf 'decimal value specification'
-        subClassOf 'has measurement unit label' some 'pH' ([UO_0000196](http://purl.obolibrary.org/obo/UO_0000196))
-        subClassOf 'specifies value of' some 'pH measurement'
-        subClassOf 'has specified value' only xsd:decimal[>= "0"^^xsd:decimal , <= "14"^^xsd:decimal]))
+        subClassOf 'has measurement unit label' only 'pH' 
+        subClassOf 'specifies value of' only 'pH measurement'
+        subClassOf 'has specified value' only xsd:decimal[>=0, <=14 ]))
 
 #### Integer
 
@@ -170,11 +173,11 @@ OBI currently does not provide functionality for dealing with numeric precision 
 
 
 ### Units
-OBI uses the `has measurement unit label` ([IAO_0000039](http://purl.obolibrary.org/obo/IAO_0000039)) relation to pair numeric scalar parameters with related units.  The [Units of Measurement Ontology](https://github.com/bio-ontology-research-group/unit-ontology) (UO) is the default unit ontology the OBOFoundry community uses, although there are other options<sup>2,3</sup> too. (It is left to a unit ontology to express the base units of the International System of Units, as well as compound units that have numerators and denominators needed within the community.)
+OBI uses the `has measurement unit label` ([IAO_0000039](http://purl.obolibrary.org/obo/IAO_0000039)) relation to pair numeric scalar parameters with related units.  The [Units of Measurement Ontology](https://github.com/bio-ontology-research-group/unit-ontology) (UO) is the default unit ontology the OBOFoundry community uses, although there are other options<sup>2,3</sup>. It is left to a unit ontology to express the base units of the International System of Units, as well as compound units that have numerators and denominators sufficient for a problem space.
 
 A value specification can select at a general level all the permissible units which underlying value specifications and their instances must conform to.
 
-Note that units extend to countable things like nucleotide 'basepairs' and potentially even 'oranges' or 'fruit' etc.
+Units extend to countable things like nucleotide 'basepairs' and potentially even 'oranges' or 'fruit' etc. In this respect they are clearly indicating the aboutness of the value specification.
 
 ## Duration
 Value specifications for date and time durations or intervals are generally handled by decimal value specifications with one or more time units attached to them. This allows for decimal fraction amounts, e.g. 2.5 days. An 'age since birth' value specification could be:
@@ -199,7 +202,7 @@ Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http:/
 
     Class: 'hospital admission date specification'
         subClassOf 'date value specification'
-        subClassOf 'specifies value of' some 'hospital admission date'
+        subClassOf 'specifies value of' only 'hospital admission date'
 
 Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on OWL's equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
 
