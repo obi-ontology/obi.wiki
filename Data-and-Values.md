@@ -153,7 +153,7 @@ Each categorical value specification choice instance should be interpretable as 
 
 ## Numeric
 
-Currently all numeric value specifications are handled under the `scalar value specification` ([OBI_0001931](http://purl.obolibrary.org/obo/OBI_0001931)) term, which implies that each must have a unit as well. Under discussion is the creation of decimal, integer and float value specifications as described below.
+Currently all numeric value specifications are handled under the `scalar value specification` ([OBI_0001931](http://purl.obolibrary.org/obo/OBI_0001931)) term, which implies that each must have a unit as well. **Under discussion is the creation of decimal, integer and float value specifications as described below.**
 
 The xml:decimal datatype forms the general basis of more specific integer and float datatypes; numeric conversion appears to be smooth between these types. Any number type can be paired with a unit as described below. 
 
