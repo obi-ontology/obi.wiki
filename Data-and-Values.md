@@ -153,7 +153,7 @@ Each categorical value specification choice instance should be interpretable as 
 
 ## Numeric
 
-The xml:decimal datatype forms the general basis of more specific integer and float datatypes. Some variables are inherently integers - countable things that can't meaningfully be fractions (water may best be described n decimal to handle portions like 1.5 cups, while basepairs are not meaningful as fractions. Any number type can be paired with a unit as described below.
+The xml:decimal datatype forms the general basis of more specific integer and float datatypes; numeric conversion appears to be smooth between these types. Any number type can be paired with a unit as described below. 
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
@@ -173,6 +173,8 @@ Here the pH acidity scale is effectively characterized as a decimal between 0.0 
 Note that the Protege axiom editor can be very fussy about exactly how the >,>=,<,<= comparators are positioned with spaces with respect to brackets and numbers.
 
 #### Integer
+
+Some variables are inherently integers - countable things that can't meaningfully be fractions except as intermediate calculations (quantities of water can be described in decimal to handle portions like 1.5 cups, while basepairs are not meaningful as fractions. Use xsd:integer where rounding during comparison won't be an issue.
 
     Class 'integer value specification'
         subClassOf 'has specified value' only xsd:integer
