@@ -63,6 +63,7 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
         subClassOf 'has specified value' only xsd:string
     Class: 'postal code'
         subClassOf 'string value specification'
+        subClassOf 'has specified value' only xsd:string[pattern "[0-9A-Za-z \-]{2,10}"]
     Class: 'ZIP code'
         subClassOf 'postal code'
         subClassOf 'has specified value' only xsd:string[pattern "[0-9]{5}"]
