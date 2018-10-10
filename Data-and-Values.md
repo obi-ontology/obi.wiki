@@ -21,15 +21,13 @@
 
 OBI has adopted IAO's **`Information Content Entity`** (ICE, [IAO_0000030](http://purl.obolibrary.org/obo/IAO_0000030)), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **`is about`** ([IAO_0000136](http://purl.obolibrary.org/obo/IAO_0000136)) object relations to other entities which define its _aboutness_, for example, a "`minimal inhibitory concentration` ([OBI_0001514](http://purl.obolibrary.org/obo/OBI_0001514)) `is about` some `dose response curve` ([OBI_0001172](http://purl.obolibrary.org/obo/OBI_0001172))"; an "`age since planting measurement datum` ([OBI_0001156](http://purl.obolibrary.org/obo/OBI_0001156)) `is about` some `Spermatophyta` ([NCBITaxon_58024](http://purl.obolibrary.org/obo/NCBITaxon_58024))" (among other things). If the target of an `is about` relation is a quality then one may see an `is about` sub-property called `is quality measurement of` ([IAO_0000221](http://purl.obolibrary.org/obo/IAO_0000221)) used, for example "`length measurement datum` ([IAO_0000408](http://purl.obolibrary.org/obo/IAO_0000408)) `is quality measurement of` some `length` ([PATO_0000122](http://purl.obolibrary.org/obo/PATO_0000122))".
 
-The `Information Content Entity` **`data item`** ([IAO_0000027](http://purl.obolibrary.org/obo/IAO_0000027)) class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human interaction.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces a data item subclass called **`value specification`** [OBI_0001933](http://purl.obolibrary.org/obo/OBI_0001933)) (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **`has specified value`** ([OBI_0002135](http://purl.obolibrary.org/obo/OBI_0002135)) data property that holds its literal value.
+The `Information Content Entity` **`data item`** ([IAO_0000027](http://purl.obolibrary.org/obo/IAO_0000027)) class holds singular entities or collections of entities that specifically record inputs (parameters) or outputs (measurement/prediction/transformation datums) of processes/equipment/human interaction.  To establish some constraints on what a singular data item (datum) can have for a value, OBI introduces an ICE subclass called **`value specification`** (VS, [OBI_0001933](http://purl.obolibrary.org/obo/OBI_0001933)) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **`has specified value`** ([OBI_0002135](http://purl.obolibrary.org/obo/OBI_0002135)) data property that holds its literal value.
 
 [diagram]
 
-OBI also has a `measurement datum` ([IAO_0000109](http://purl.obolibrary.org/obo/IAO_0000109)) class intended to name the data item outputs of an assay while avoiding their value specification details. In OBI measurement datums and value specifications have been considered independent classes, with measurement datums (or any ICE term) allowed a parallel value specification via the `has value specification` ([OBI_0001938](http://purl.obolibrary.org/obo/OBI_0001938)) object property. Thus an `age measurement datum` would be linked to a decimal number value specification.  However, because both are so similar in content - capable of having value, unit, and aboutness axioms, it appears that - and this is under discussion - a measurement datum could be situated as a subclass of value specification, with the differentiae that a measurement datum is the 'specified output of' some assay. Similarly transformation, simulation and prediction datums are value specifications that are "specified output of" some data transformation process, simulation process, and prediction process, respectively (these terms are under consideration).
+OBI also has a `measurement datum` ([IAO_0000109](http://purl.obolibrary.org/obo/IAO_0000109)) class intended to name the data item outputs of an assay while avoiding their value specification details. In OBI measurement datums and value specifications are considered independent classes, with measurement datums (or any ICE term) allowed a parallel value specification via the `has value specification` ([OBI_0001938](http://purl.obolibrary.org/obo/OBI_0001938)) object property. Thus an `age measurement datum` would be linked to a decimal number value specification.
 
-[//]: # (Damion Dooley's note: One could say that measurement datums are abstract outputs of abstract processes, while value specifications are tangible outputs of tangible, low level processes. A weight measurement process outputs a weight measurement datum; a kilogram weighing station outputs a 'kilogram weight value specification'.)
-
-Many assays can output the same value specification, for example the age of a tree in years since planting can be calculated or estimated by tree ring count, carbon 14 analysis, planting date, height etc. Although the process that output a value specification might not be known or formalized in ontology, it may be trusted enough for use in analysis. Consequently a value specification class about age or any other ICE can stand alone, but of course is enriched by `output of` ([RO_0002353](http://purl.obolibrary.org/obo/RO_0002353)) relations to the process(es) that generated it, and in that case, is also provided with a context that has implications for what it is about.
+Many assays can potentially output the same measurement datum, for example the `age since planting measurement datum` can be calculated or estimated by tree ring count, carbon 14 analysis, planting date, height of species etc. A measurement datum of course is enriched by `output of` ([RO_0002353](http://purl.obolibrary.org/obo/RO_0002353)) relations to the process(es) that generated it, and in that case, is also provided with a context that has implications for what it is about.
 
 A value specification's primary aboutness is expressed using the **[specifies value of](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[mass value specification](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : 'specifies value of' some [mass](http://purl.obolibrary.org/obo/PATO_0000125)". In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component given as the primary type.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part and organism being observed.  An anonymous axiom of "type color and 'is quality of' eye and 'is about' George123" could be referenced. 
 
@@ -37,7 +35,7 @@ A value specification's primary aboutness is expressed using the **[specifies va
 
 However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
 
-[//]: # (damion notes: Can we say that this suggests that measurement datums and value specifications are allowed to reference the things they are about to 1 degree, but the things they are about shouldn't be relying on information content entities as differentiae? )
+[//]: # (damion notes: Can we say that this suggests that measurement datums and value specifications are allowed to reference the things they are about to 1 degree, but the things they are about cannot rely on ICEs as differentiae unless they themselves are ICEs? )
  
 # Basic Implementation Issues: RDF, OWL, etc. 
 
@@ -46,8 +44,6 @@ However, the defining characteristic of an `Information Content Entity` is that 
 OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
 
 In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
-
-Data may be structured in a pure fashion within an ontology according to some model that positions each input or output with respect to a process, but surfacing this information may require grouping it into more human-oriented chunks. This is under discussion so we will have recommendations in the future, but for now note that OBI's `data representational model` ([OBI_0000658](http://purl.obolibrary.org/obo/OBI_0000658)) may be an appropriate place to create a class that represents a data record - a group of input and output value specifications one needs for ontology-driven modelling at some level.  A record representing an [NCBI BioSample](https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/) could be composed of value specifications attached to the record with the `has component` ([RO_0002180](http://purl.obolibrary.org/obo/RO_0002180)) relation which allows [some | min x | max x] cardinality constraints, allowing multiple instances of a particular value specification, e.g. a patient disease symptom. We will have recommendations for enabling composite data items (a structure composed of several datums or value specifications). This would allow, e.g. allowing multiple instances of a symptom, start date, and duration in connection with a patient.
 
 # Value specifications vs data properties
 
@@ -87,17 +83,7 @@ Note one quirk: In pattern matching, the "@" character must be escaped or else t
 
 ## Categorical
 
-A categorical value specification is a flat list or hierarchic tree structure containing a finite number of pre-determined choices. Here we provide for choices whose values are either strings or xsd:anyURI references to ontology terms.
-
-    Class: 'categorical value specification'
-
-    Class: 'categorical string value specification'
-        subClassOf 'categorical value specification'
-        subClassOf 'has specified value' only xsd:string
-
-    Class: 'categorical ontology value specification'
-        subClassOf 'categorical value specification'
-        subClassOf 'specifies value of' only owl:Thing
+A categorical value specification is a flat list or hierarchic tree structure containing a finite number of pre-determined choices. Here we provide for choices whose values are either xsd:string or xsd:anyURI references to ontology terms.
 
 ### Categorical string choice
 
@@ -106,7 +92,7 @@ If a string must conform to a smaller set of choices, and nothing more needs to 
 For example, an "E-coli K antigen value specification" can be represented as:
 
     Class: 'E-coli K antigen value specification'
-        subClassOf 'categorical string value specification'
+        subClassOf 'categorical value specification'
         subClassOf 'specifies value of' only 'K antigen'
         subClassOf 'has specified value' only xsd:string[pattern "K(1|2a|2ac|3|4|5|6|7|8|9|10|11|12|13|14|15|16|18a|18ab|19|20|22|23|24|26|27|28|29|30|31|34|37|39|40|41|42|43|44|45|46|47|49|50|51|52|53|54|56|96|55|74|82|84|85ab|85ac|87|92|93|95|97|98|100|101|102|103|X104|X105|X106)"]]
 
@@ -121,7 +107,7 @@ One can potentially leave the `has specified value` axiom out, in which case val
 Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, of disease, etc.) essentially have an xsd:anyURI datatype since a selection is an ontology URI. The aim here is to point to existing ontology class or instance identifiers within one's application ontology and/or imported from 3rd party ontologies as selections for a categorical variable. However, some complications arise which the following example will explore.  We could try to capture a "handedness" ([PATO_0000030](http://purl.obolibrary.org/obo/PATO_0002201)) quality with:
 
     Class: 'handedness value specification'
-        subClassOf 'categorical ontology value specification'
+        subClassOf 'categorical value specification'
         subClassOf 'has specified value' only handedness 
 
 However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
