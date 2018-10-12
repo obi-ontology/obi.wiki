@@ -11,17 +11,18 @@ TURBO is principally concerned with patient demographics and clinical findings. 
 We would especially like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
 
 Representative TURBO data items:
-* patient identifiers
-* encounter identifiers
-* encounter dates/age at time of donation
-* height
-* weight
-* BMI
-* gender/sex
-* DOB
-* diagnoses (ICD)
-* tumor grades and cancer stages
-* medications (free text or RxNorm terms)
+* patient identifiers (open-ended nominal strings)
+* encounter identifiers (open-ended nominal strings)
+* encounter dates, DOB, and age at time of donation
+    - are bare dates acceptable in OWL2, or do we have to use datetimes?
+* weight (always a decimal value, but the units could be pounds or kilograms)
+* height (numerical, potentially using cm, feet and or inches, and therefore potentially a composite value)
+    - Our height/length source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches
+* BMI (always a decimal value)
+* gender/sex (using OMRSE gender identity datums and PATO biological sex classes as categories)
+* diagnoses (using ICD-X classes as categories, via MONDO)
+* tumor grades and cancer stages (using OBIB  classes as categories)
+* medications (free text -> RxNorm terms)
 * ethnicity/race
 
 TURBO native data properties... could some of these be value specifications?
@@ -41,15 +42,5 @@ prefix obo: <http://purl.obolibrary.org/obo/>
 prefix owl: <http://www.w3.org/2002/07/owl#>
 <urn:04ee92b7d3dc3ba7359860aae7740da> obo:OBI_0002135 "72.7"^^owl:real .
 ```
-
-----
-
-Our height/length source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
-
-
-
-
-
-
 
 
