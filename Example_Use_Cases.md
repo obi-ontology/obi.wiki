@@ -6,11 +6,9 @@ Here we present a fully documented worked example from two subdomains.
 
 # Biobanking 
 
-*MARK TO DO*
+TURBO is principally concerned with patient demographics and clinical findings.  It also addresses the design and objectives of material and data processing steps.  It's less concerned with experimental results.
 
-TURBO is more about patient demographics and findings that experimental results.  TURBO is also somewhat concerned with the design and objective of material and data processing steps.
-
-Would like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
+We would especially like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
 
 Representative TURBO data items:
 * patient identifiers
