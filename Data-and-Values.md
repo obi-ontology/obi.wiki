@@ -127,9 +127,11 @@ Now an instance of `handedness value specification` can have a **`specifies valu
 [//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
 
 An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical value specification` - for enumerating categorical choices. Previously OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then points to a choice using `has category label` in the same way that the 'specifies value of' object property is used. Both relations inextricably refer to what they are about. 
+
 [//]: # (A simplified model could shift the burden of choice enumeration directly to value specification. )
 
 In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard `histologic grade according to AJCC 7th edition` ([OBI_0002205](http://purl.obolibrary.org/obo/OBI_0002205)). Here the class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes with their own hierarchic context. 
+
 [//]: # (Note that as future versions of a standard occur, it may be feasible to attach individuals of past standards to them if no semantics have changed, thus simplifying data analysis.)
 
 [//]: # (Slightly different from a boolean value specification below, a binary value specification is a categorical value specification with only two choices.)
