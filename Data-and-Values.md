@@ -70,7 +70,7 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 
     Class: 'ZIP code specification'
         subClassOf 'postal code specification'
-        subClassOf 'specifies value of' some ('postal code' and 'is about' some (site and 'located in' USA)
+        subClassOf 'specifies value of' some ('postal code' and 'is about' some (site and 'located in' some 'United States of America')
         subClassOf 'has specified value' only xsd:string[pattern "[0-9]{5}"]
 
 [diagram]
