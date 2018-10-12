@@ -34,7 +34,9 @@ TURBO native data properties... could some of these be value specifications?
 
 Easy case:  How to model weights or heights, which may come out of a relational database in one form, and then get materialized in the graph in another form (most likely kg or cm)
 
-input: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
+![TURBO mass value specification example](https://raw.githubusercontent.com/PennTURBO/Turbo-Documentation/master/images/turbo_mass_measurement_instances_curated.png)
+
+our source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
 
 
 
