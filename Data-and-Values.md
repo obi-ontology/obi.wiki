@@ -62,10 +62,12 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 [//]: # (    Class: 'string value specification'
         subClassOf 'has specified value' only xsd:string
 )
-    Class: 'postal code specification'
 [//]: # (        subClassOf 'string value specification')
+
+    Class: 'postal code specification'
         subClassOf 'value specification'
         subClassOf 'has specified value' only xsd:string[pattern "[0-9A-Za-z \-]{2,10}"]
+
     Class: 'ZIP code specification'
         subClassOf 'postal code specification'
         subClassOf 'has specified value' only xsd:string[pattern "[0-9]{5}"]
@@ -74,8 +76,9 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 
 String length constraints can be set via "length", "minLength" and "maxLength" parameters, e.g. "xsd:string[length "5"^^xsd:integer].  A "pattern" parameter supports [regular expression](https://www.regular-expressions.info/xml.html) syntax to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.  Thus we can express fairly well-validated email addresses ([IAO_0000429](http://purl.obolibrary.org/obo/IAO_0000429)):
 
-    Class: 'email address specification'
 [//]: # (        subClassOf 'string value specification')
+
+    Class: 'email address specification'
         subClassOf 'value specification'
         subClassOf 'specifies value of' only 'email address' 
         subClassOf 'has specified value' only xsd:string[pattern "[A-Za-z0-9]+([_.\-][A-Za-z0-9]+)*\@[A-Za-z0-9]+([.\-][A-Za-z0-9]+){1,3}"]
@@ -113,8 +116,9 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
 
 However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
-    Class: 'handedness value specification'
 [//]: # (        subClassOf 'categorical ontology value specification')
+
+    Class: 'handedness value specification'
         subClassOf 'categorical value specification'
         subClassOf 'specifies value of' only handedness
 
@@ -136,8 +140,9 @@ or absence of a quality or categorical entity. Essentially any quality taken on 
 [//]: # (    Class: 'boolean value specification'
         subClassOf 'has specified value' only xsd:boolean
 )
-    Class: 'neonate value specification'
 [//]: # (        subClassOf 'boolean value specification')
+
+    Class: 'neonate value specification'
         subClassOf 'value specification'
         subClassOf 'has specified value' only xsd:boolean
         subClassOf 'specifies value of' only 'neonate' 
@@ -162,9 +167,9 @@ OBI currently does not provide functionality for dealing with numeric precision 
         subClassOf 'has specified value' only xsd:decimal
 )
 Here the pH acidity scale is effectively characterized as a decimal between 0.0 and 14.0:
+[//]: # (        subClassOf 'decimal value specification')
 
     Class 'ph value specification'
-[//]: # (        subClassOf 'decimal value specification')
         subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only 'pH' 
         subClassOf 'specifies value of' only 'pH measurement'
@@ -180,8 +185,9 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'has specified value' only xsd:integer
         subClassOf 'decimal value specification'
 )
-    Class 'MIC diffusion measurement specification'
 [//]: # (        subClassOf 'integer value specification')
+
+    Class 'MIC diffusion measurement specification'
         subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only 'millimeter' 
         subClassOf 'specifies value of' only 'MIC value'
@@ -195,8 +201,9 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'decimal value specification'
         subClassOf 'has specified value' only xsd:float
 )
-    Class 'MIC dilution measurement specification'
 [//]: # (        subClassOf 'float value specification')
+
+    Class 'MIC dilution measurement specification'
         subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only ('milligram per liter' or 'microgram per milliliter')
         subClassOf 'specifies value of' only 'MIC value'
@@ -235,7 +242,7 @@ Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http:/
         subClassOf 'date value specification'
         subClassOf 'specifies value of' only 'hospital admission date'
 
-Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on OWL's equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
+Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on reasoner equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
 
 If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>4,5</sup> may suffice. 
 
