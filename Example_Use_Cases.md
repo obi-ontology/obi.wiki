@@ -34,7 +34,7 @@ Easy case:  How to model weights or heights, which may come out of a relational 
 
 ![TURBO mass value specification example](https://raw.githubusercontent.com/PennTURBO/Turbo-Documentation/master/images/turbo_mass_measurement_instances_curated.png)
 
-A the magnitude of the mass is instantiated with datatype triples using the `has specified value` predicate, like this:
+The magnitude of the mass is instantiated with datatype triples using the `has specified value` predicate, like this:
 
 ```
 prefix obo: <http://purl.obolibrary.org/obo/>
