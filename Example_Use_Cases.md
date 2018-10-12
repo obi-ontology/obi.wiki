@@ -6,7 +6,7 @@ Here we present a fully documented worked example from two subdomains.
 
 # Biobanking 
 
-TURBO is principally concerned with patient demographics and clinical findings.  It also addresses the design and objectives of material and data processing steps.  It's less concerned with experimental results.  So being able to tie a wide range of literals (numbers, stings, date, etc.) to instances of OBI classes is of higher concern than (for example) being able to capture the precision of a data value.
+TURBO is principally concerned with patient demographics and clinical findings.  It also addresses the design and objectives of material- and data-processing steps.  It's less concerned with experimental results.  So being able to tie a wide range of literal types (numbers, categories, strings, dates, etc.) to instances of OBI classes is of higher concern than (for example) being able to capture the precision of a data value.
 
 We would especially like to compare notes with other people or groups instantiating data in an RDF graph (as opposed to "just" using OBI terms for tagging)
 
