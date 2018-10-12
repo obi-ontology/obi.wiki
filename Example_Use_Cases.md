@@ -24,6 +24,8 @@ Representative TURBO data items:
 * tumor grades and cancer stages (using OBIB  classes as categories)
 * medications (free text -> RxNorm terms)
 * ethnicity/race
+* clinical test results, like blood glucose concentration.
+    - Need to capture the magnitude of the result, the units, and the type of test.
 
 TURBO native data properties... could some of these be value specifications?
 * has literal value
