@@ -44,6 +44,8 @@ prefix owl: <http://www.w3.org/2002/07/owl#>
 <urn:04ee92b7d3dc3ba7359860aae7740da> obo:OBI_0002135 "72.7"^^owl:real
 ```
 
+----
+
 Our height/length source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
 
 
