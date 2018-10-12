@@ -36,7 +36,15 @@ Easy case:  How to model weights or heights, which may come out of a relational 
 
 ![TURBO mass value specification example](https://raw.githubusercontent.com/PennTURBO/Turbo-Documentation/master/images/turbo_mass_measurement_instances_curated.png)
 
-our source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
+A the magnitude of the mass is instantiated with datatype triples using the `has specified value` predicate, like this:
+
+```
+prefix obo: <http://purl.obolibrary.org/obo/>
+prefix owl: <http://www.w3.org/2002/07/owl#>
+<urn:04ee92b7d3dc3ba7359860aae7740da> obo:OBI_0002135 "72.7"^^owl:real
+```
+
+Our height/length source data could look like any one of these: 174 cm, 68.5 total inches, 5 feet + 8.5 inches (slightly complex... a composite datum or value specification?)
 
 
 
