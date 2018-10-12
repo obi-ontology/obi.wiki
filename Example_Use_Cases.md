@@ -39,7 +39,7 @@ A the magnitude of the mass is instantiated with datatype triples using the `has
 ```
 prefix obo: <http://purl.obolibrary.org/obo/>
 prefix owl: <http://www.w3.org/2002/07/owl#>
-<urn:04ee92b7d3dc3ba7359860aae7740da> obo:OBI_0002135 "72.7"^^owl:real
+<urn:04ee92b7d3dc3ba7359860aae7740da> obo:OBI_0002135 "72.7"^^owl:real .
 ```
 
 ----
