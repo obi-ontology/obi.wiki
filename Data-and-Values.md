@@ -34,14 +34,12 @@ A value specification's primary aboutness is expressed using the **[specifies va
 [diagram]
 
 However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
-
-[//]: # (damion notes: Can we say that this suggests that measurement datums and value specifications are allowed to reference the things they are about to 1 degree, but the things they are about cannot rely on ICEs as differentiae unless they themselves are ICEs? )
  
 # Basic Implementation Issues: RDF, OWL, etc. 
 
 [//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
 
-OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). We will note in the documentation where there is ongoing discussion about how best to represent some types of data.
+OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). 
 
 In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
 
@@ -61,13 +59,15 @@ An OWL data property can hold a string as a plain literal with an optional langu
 
 For example a US Zip Code is a string of 5 digits (stored as a string to anticipate compatibility with its Zip+4 extension). One could construct the following representation:
 
-    Class: 'string value specification'
+[//]: # (    Class: 'string value specification'
         subClassOf 'has specified value' only xsd:string
-    Class: 'postal code'
-        subClassOf 'string value specification'
+)
+    Class: 'postal code specification'
+[//]: # (        subClassOf 'string value specification')
+        subClassOf 'value specification'
         subClassOf 'has specified value' only xsd:string[pattern "[0-9A-Za-z \-]{2,10}"]
-    Class: 'ZIP code'
-        subClassOf 'postal code'
+    Class: 'ZIP code specification'
+        subClassOf 'postal code specification'
         subClassOf 'has specified value' only xsd:string[pattern "[0-9]{5}"]
 
 [diagram]
@@ -75,7 +75,8 @@ For example a US Zip Code is a string of 5 digits (stored as a string to anticip
 String length constraints can be set via "length", "minLength" and "maxLength" parameters, e.g. "xsd:string[length "5"^^xsd:integer].  A "pattern" parameter supports [regular expression](https://www.regular-expressions.info/xml.html) syntax to some extent, allowing "[0-9] [a-z] [A-Z] . ? * + {m,n}" components.  Thus we can express fairly well-validated email addresses ([IAO_0000429](http://purl.obolibrary.org/obo/IAO_0000429)):
 
     Class: 'email address specification'
-        subClassOf 'string value specification'
+[//]: # (        subClassOf 'string value specification')
+        subClassOf 'value specification'
         subClassOf 'specifies value of' only 'email address' 
         subClassOf 'has specified value' only xsd:string[pattern "[A-Za-z0-9]+([_.\-][A-Za-z0-9]+)*\@[A-Za-z0-9]+([.\-][A-Za-z0-9]+){1,3}"]
 
@@ -113,14 +114,15 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
 However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
 
     Class: 'handedness value specification'
-        subClassOf 'categorical ontology value specification'
+[//]: # (        subClassOf 'categorical ontology value specification')
+        subClassOf 'categorical value specification'
         subClassOf 'specifies value of' only handedness
 
 Now an instance of `handedness value specification` can have a **`specifies value of`** axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be "**punned**" since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes originate from. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name.  This preserves the same identifier for both class and individual).
 
 [//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
 
-An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical ontology value specification` - for enumerating categorical choices. Previously OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then points to a choice using `has category label` in the same way that the 'specifies value of' object property is used. Both relations inextricably refer to what they are about. A simplified model could shift the burden of choice enumeration directly to value specification. 
+An underlying issue under discussion is about the most appropriate location - `categorical measurement datum` ([OBI_0000938](http://purl.obolibrary.org/obo/OBI_0000938)) or `categorical value specification` - for enumerating categorical choices. Previously OBI has focused on `categorical measurement datum`, with a `has category label` ([OBI_0000999](http://purl.obolibrary.org/obo/OBI_0000999)) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then points to a choice using `has category label` in the same way that the 'specifies value of' object property is used. Both relations inextricably refer to what they are about. A simplified model could shift the burden of choice enumeration directly to value specification. 
 
 In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard `histologic grade according to AJCC 7th edition` ([OBI_0002205](http://purl.obolibrary.org/obo/OBI_0002205)). Here the class has instances which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes with their own hierarchic context. Comparison of data over time likely becomes more involved as the instances must be cross-referenced across standards versions.
 
@@ -131,14 +133,16 @@ In a different approach, an OBI example using categorical value specification fo
 Under discussion is the formalization of a "boolean value specification" datatype that pertains to the presence
 or absence of a quality or categorical entity. Essentially any quality taken on its own can be treated as a boolean variable.  The information that an animal is characterized as a neonate ([EFO_0001372](http://www.ebi.ac.uk/efo/EFO_0001372)), for example may be the focus of interest in a study even if a more comprehensive categorical value specification of its `developmental stage` ([EFO_0000399](http://www.ebi.ac.uk/efo/EFO_0000399)) could have been posed as a Likert scale.
 
-    Class: 'boolean value specification'
+[//]: # (    Class: 'boolean value specification'
         subClassOf 'has specified value' only xsd:boolean
-
+)
     Class: 'neonate value specification'
-        subClassOf 'boolean value specification'
+[//]: # (        subClassOf 'boolean value specification')
+        subClassOf 'value specification'
+        subClassOf 'has specified value' only xsd:boolean
         subClassOf 'specifies value of' only 'neonate' 
 
-Each categorical value specification choice instance should be interpretable as a boolean too.
+Each categorical value specification choice instance can potentially be interpretable as a boolean too.
 
 ## Ordinal
 
@@ -146,7 +150,7 @@ Each categorical value specification choice instance should be interpretable as 
 
 ## Numeric
 
-Currently all numeric value specifications are handled under the `scalar value specification` ([OBI_0001931](http://purl.obolibrary.org/obo/OBI_0001931)) term, which implies that each must have a unit as well. **Under discussion is the creation of decimal, integer and float value specifications as described below.**
+Currently all numeric value specifications are handled under the `scalar value specification` ([OBI_0001931](http://purl.obolibrary.org/obo/OBI_0001931)) term, which implies that each must have a unit as well. 
 
 The xml:decimal datatype forms the general basis of more specific integer and float datatypes; numeric conversion appears to be smooth between these types. Any number type can be paired with a unit as described below. 
 
@@ -154,13 +158,14 @@ OBI currently does not provide functionality for dealing with numeric precision 
 
 ### Decimal
 
-    Class 'decimal value specification'
+[//]: # (        Class 'decimal value specification'
         subClassOf 'has specified value' only xsd:decimal
-
+)
 Here the pH acidity scale is effectively characterized as a decimal between 0.0 and 14.0:
 
     Class 'ph value specification'
-        subClassOf 'decimal value specification'
+[//]: # (        subClassOf 'decimal value specification')
+        subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only 'pH' 
         subClassOf 'specifies value of' only 'pH measurement'
         subClassOf 'has specified value' only xsd:decimal[ >=0, <=14 ]))
@@ -171,12 +176,13 @@ Note that the Protege axiom editor can be very fussy about exactly how the >,>=,
 
 Some variables are inherently integers - countable things that can't meaningfully have fractions except as intermediate calculations (quantities of water can be described in decimal to handle portions like 1.5 cups, while basepairs are not meaningful as fractions. Use xsd:integer where rounding during comparison won't be an issue.
 
-    Class 'integer value specification'
+[//]: # (    Class 'integer value specification'
         subClassOf 'has specified value' only xsd:integer
         subClassOf 'decimal value specification'
-
+)
     Class 'MIC diffusion measurement specification'
-        subClassOf 'integer value specification'
+[//]: # (        subClassOf 'integer value specification')
+        subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only 'millimeter' 
         subClassOf 'specifies value of' only 'MIC value'
         subClassOf 'has specified value' only xsd:integer[ >5 ,< 100]
@@ -185,12 +191,13 @@ Some variables are inherently integers - countable things that can't meaningfull
 
 #### Float
 
-    Class 'float value specification'
+[//]: # (    Class 'float value specification'
         subClassOf 'decimal value specification'
         subClassOf 'has specified value' only xsd:float
-
+)
     Class 'MIC dilution measurement specification'
-        subClassOf 'float value specification'
+[//]: # (        subClassOf 'float value specification')
+        subClassOf 'scalar value specification'
         subClassOf 'has measurement unit label' only ('milligram per liter' or 'microgram per milliliter')
         subClassOf 'specifies value of' only 'MIC value'
         subClassOf 'has specified value' only xsd:float[ >=0.01f ,<= 2048.0f]
