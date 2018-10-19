@@ -6,7 +6,7 @@ This is conformant to the Basic Formal Ontology (BFO) upper ontology and provide
 
 ![Domains and Ranges for Object Properties](figs/obi_schema.png)
 
-Much of the design of OBI revolves round four classes: (A) [`planned process`](http://purl.obolibrary.org/obo/OBI_0000011)
+Although, this view is quite complicated, much of the design of OBI revolves round four classes: (A) [`planned process`](http://purl.obolibrary.org/obo/OBI_0000011)
 (B) [`plan specification`](http://purl.obolibrary.org/obo/IAO_0000104), (C) [`material entity`](http://purl.obolibrary.org/obo/BFO_0000040), and (D) [`information content entity`](http://purl.obolibrary.org/obo/IAO_0000030). 
 
 An [`investigation`](http://purl.obolibrary.org/obo/OBI_0000066) is the highest level 
