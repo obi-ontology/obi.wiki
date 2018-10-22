@@ -167,7 +167,7 @@ The xml:decimal datatype forms the general basis of more specific integer and fl
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
-### Decimal
+#### Decimal
 
 [//]: # (        Class 'decimal value specification'
         subClassOf 'has specified value' only xsd:decimal
@@ -231,10 +231,10 @@ Value specifications for date and time durations or intervals are generally hand
         subClassOf 'value specification'
         subClassOf 'specifies value of' only xsd:decimal
 )
+[//]: # (        subClassOf 'duration value specification')
 
     Class: 'age since birth value specification'
-[//]: # (        subClassOf 'duration value specification'
-)
+        subClassOf 'scalar value specification'
         subClassOf 'specifies value of' only xsd:decimal
         subClassOf 'has measurement unit label' only (year or month or day or hour)
 
