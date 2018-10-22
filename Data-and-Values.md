@@ -243,13 +243,16 @@ Value specifications for date and time durations or intervals are generally hand
 ## Datetime
 
 Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http://www.datypic.com/sc/xsd11/t-xsd_date.html), [xsd:datetime](http://www.datypic.com/sc/xsd11/t-xsd_dateTime.html) (format [-]CCYY-MM-DDThh:mm:ss.sss[Z|(+|-)hh:mm] according to the ISO 8601 standard) and [xsd:dateTimeStamp](http://www.datypic.com/sc/xsd11/t-xsd_dateTimeStamp.html) (format CCYY-MM-DDThh:mm:ss.sss(Z|(+|-)hh:mm), i.e. time zone required) into its reasoning specification.  A Gregorian calendar 24 hour clock instant of time is used, and will be compared down to the second and timezone offset for xsd:dateTime/Stamp formats. 
-
+[//]: # (
     Class: 'date value specification'
         subClassOf 'value specification'
         subClassOf 'specifies value of' only xsd:date
+)
+[//]: # (        subClassOf 'date value specification')
 
     Class: 'hospital admission date specification'
-        subClassOf 'date value specification'
+        subClassOf 'scalar value specification'
+        subClassOf 'specifies value of' only xsd:date
         subClassOf 'specifies value of' only 'hospital admission date'
 
 Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on reasoner equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
