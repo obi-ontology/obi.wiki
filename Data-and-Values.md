@@ -200,7 +200,7 @@ Some variables are inherently integers - countable things that can't meaningfull
         subClassOf 'specifies value of' only 'MIC value'
         subClassOf 'has specified value' only xsd:integer[ >5 ,< 100]
 
-(OWL actually provides access to further subclasses of integer such as xsd:positiveInteger, but OBI does not currently have value specifications designated for them.)
+(OWL actually provides access to further subclasses of integer such as xsd:positiveInteger, but OBI does not have a matching granularity of value specification classes.)
 
 #### Float
 
@@ -222,17 +222,20 @@ OBI uses the [`has measurement unit label`](http://purl.obolibrary.org/obo/IAO_0
 
 A value specification can select at a general level all the permissible units which underlying value specifications and their instances must conform to.
 
-Units extend to countable things like nucleotide 'basepairs' and potentially even 'oranges' or 'fruit' etc. In this respect they are clearly indicating the aboutness of the value specification.
+Units extend to countable things like nucleotide 'basepairs' and potentially even 'oranges' or 'fruit' etc. In this respect they indicate the aboutness of the value specification.
 
 ## Duration
 Value specifications for date and time durations or intervals are generally handled by decimal value specifications with one or more time units attached to them. This allows for decimal fraction amounts, e.g. 2.5 days. An 'age since birth' value specification could be:
-
+[//]: # (
     Class: 'duration value specification'
         subClassOf 'value specification'
         subClassOf 'specifies value of' only xsd:decimal
+)
 
     Class: 'age since birth value specification'
-        subClassOf 'duration value specification'
+[//]: # (        subClassOf 'duration value specification'
+)
+        subClassOf 'specifies value of' only xsd:decimal
         subClassOf 'has measurement unit label' only (year or month or day or hour)
 
 [//]: # (Damion's note: Durations are differences in time calculated between two events, and so are equally about each event. Currently OBI does not formalize this.)
