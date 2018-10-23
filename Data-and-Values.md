@@ -17,26 +17,29 @@
    * [Datetime](#datetime)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
 
+
 # Introduction
 
 OBI has adopted the Information Artifact Ontology's **[`Information Content Entity`](http://purl.obolibrary.org/obo/IAO_0000030)** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **[`is about`](http://purl.obolibrary.org/obo/IAO_0000136)** object relations to other entities which define its _aboutness_, for example, a "[`minimal inhibitory concentration`](http://purl.obolibrary.org/obo/OBI_0001514) `is about` some [`dose response curve`](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[`age since planting measurement datum`](http://purl.obolibrary.org/obo/OBI_0001156) `is about` some [`Spermatophyta`](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the target of an `is about` relation is a quality then one may see an `is about` sub-property called [`is quality measurement of`](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[`length measurement datum`](http://purl.obolibrary.org/obo/IAO_0000408) `is quality measurement of` some [`length`](http://purl.obolibrary.org/obo/PATO_0000122) ".
 
 <img align="right" src="figs/data_iao_branch.png">
 
+
+*Note that a [figs/data_obi_draw.io.xml](figs/data_obi_draw.io.xml) file holds the diagrams in this section. It is provided in a [draw.io](http://draw.io) diagram format for reuse in ontology design work.*
+
 The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction.  To establish constraints on what a singular data item (aka datum) can have for a value, OBI introduces an ICE subclass called **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value. 
 
-OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail.
+OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. One can model processes, inputs, and outputs without having to reference the "data" layer of value specifications. The connection between
+a measurement datum (or any ICE term) and a value specification is accomplished with the [`has value specification`](http://purl.obolibrary.org/obo/OBI_0001938) object property. Thus an `age measurement datum` would be linked to a decimal number value specification which could detail the unit - year, month, day etc. of the measure. (For past discussion on this, see [#870](https://github.com/obi-ontology/obi/issues/870), [#945](https://github.com/obi-ontology/obi/issues/945) and [#833](https://github.com/obi-ontology/obi/issues/833)).  
 
 <img align="right" src="figs/data_item_branch.png">
 
-A measurement datum (or any ICE term) is allowed a parallel value specification via the [`has value specification`](http://purl.obolibrary.org/obo/OBI_0001938) object property. (For past discussion on this, see [#870](https://github.com/obi-ontology/obi/issues/870), [#945](https://github.com/obi-ontology/obi/issues/945) and [#833](https://github.com/obi-ontology/obi/issues/833)).  Thus an `age measurement datum` would be linked to a decimal number value specification which could detail the unit - year, month, day etc. of the measure.
-
 Different assays may output the same datum and value specification combination.  For example an `age since planting measurement datum` and its `age in years` VS could be output from assays that calculate or estimate by tree ring count, carbon 14 analysis, planting date, height of species etc. A measurement datum is enriched by [`output of`](http://purl.obolibrary.org/obo/RO_0002353) relations to the process(es) that generated it, thus providing a context that has implications for what it is about.
 
-A value specification's primary aboutness is expressed using the **[`specifies value of`](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[`mass value specification`](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : `specifies value of` some [`mass`](http://purl.obolibrary.org/obo/PATO_0000125)", as shown below.
+A value specification's primary aboutness is expressed using the **[`specifies value of`](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[`mass value specification`](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : generally `specifies value of` some [`mass`](http://purl.obolibrary.org/obo/PATO_0000125)", as shown below. An instance of the VS `specifies value of` an instance of the mass quality which inheres in John. The VS instance has a kilogram unit, and a decimal value of 70.0 .
 
 <img align="right" src="figs/data_john_mass.png">
-
+([full-sized image](figs/data_john_mass.png))
 
 In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and 'is quality of' eye and 'is about' Patient123". 
 
@@ -65,9 +68,9 @@ An OWL data property can hold a string as a plain literal with an optional langu
 
 For example a US Zip Code is a string of 5 digits (stored as a string to anticipate compatibility with its Zip+4 extension). One could construct the following representation:
 
-[//]: # (        Class: 'string value specification'
-        subClassOf 'has specified value' only xsd:string
-)
+
+[//]: # (        Class: 'string value specification'        subClassOf 'has specified value' only xsd:string)
+
 [//]: # (        subClassOf 'string value specification')
 
     Class: 'postal code specification'
@@ -121,7 +124,11 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
         subClassOf 'categorical value specification'
         subClassOf 'has specified value' only handedness 
 
-However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. Instead, lets reformulate this using `specifies value of`:
+However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. 
+
+In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard [`histologic grade according to AJCC 7th edition`](http://purl.obolibrary.org/obo/OBI_0002205). Here the value specification class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes situated within their own hierarchic context. 
+
+Alternately one could use the `specifies value of` relation to point to existing categorical choices (qualities, etc.):
 
 [//]: # (        subClassOf 'categorical ontology value specification')
 
@@ -129,17 +136,15 @@ However, this is not permitted in OWL since **`has specified value`** data prope
         subClassOf 'categorical value specification'
         subClassOf 'specifies value of' only handedness
 
-Now an instance of `handedness value specification` can have a **`specifies value of`** axiom pointing to a `handedness` class instance. Awkwardly, this requires all `handedness` selections to be "**punned**" since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes originate from. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name.  This preserves the same identifier for both class and individual).
+Now an instance of `handedness value specification` can have a **`specifies value of`** axiom pointing to a `handedness` class instance. This involves some extra setup because all `handedness` selections need to be "**punned**" since they can't be referenced directly as classes. In other words an individual needs to be created to mirror each categorical choice, so for example classes for left handedness, right handedness, ambidextrous handedness all need mirrored individuals - and in this case these are not native to the PATO ontology that the classes originate from. (Punning is accomplished manually in Protege by copying an existing class URI into the "Create a new Named individual" form, with the "new entity options ..." set to expect a user supplied name.  This preserves the same identifier for both class and individual).
 
 [//]: # (Is punning somehow automated so that loading an ontology with [individual x] `specifies value of` [Class y] causes Class y to be punned automatically? )
 
-An underlying issue under discussion is about the most appropriate location - [`categorical measurement datum`](http://purl.obolibrary.org/obo/OBI_0000938) or `categorical value specification` - for enumerating categorical choices. Previously OBI has focused on `categorical measurement datum`, with a [`has category label`](http://purl.obolibrary.org/obo/OBI_0000999) object property that links to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example).  A categorical measurement datum instance then points to a choice using `has category label` in the same way that the 'specifies value of' object property is used. Both relations inextricably refer to what they are about. 
-
 [//]: # (A simplified model could shift the burden of choice enumeration directly to value specification. )
 
-In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard [`histologic grade according to AJCC 7th edition`](http://purl.obolibrary.org/obo/OBI_0002205). Here the class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes with their own hierarchic context. 
-
 [//]: # (Note that as future versions of a standard occur, it may be feasible to attach individuals of past standards to them if no semantics have changed, thus simplifying data analysis.)
+
+*Note that in the past OBI used/tried [`categorical measurement datum`](http://purl.obolibrary.org/obo/OBI_0000938) for enumerating categorical choices, with a [`has category label`](http://purl.obolibrary.org/obo/OBI_0000999) object property that linked to a set or class of permissible terms (as shown in OBI's existing `handedness value specification` example). This class and relation is being discouraged in favour of the categorical value specification approach.*
 
 [//]: # (Slightly different from a boolean value specification below, a binary value specification is a categorical value specification with only two choices.)
 
@@ -158,17 +163,17 @@ or absence of a quality or categorical entity. Essentially any quality taken on 
         subClassOf 'has specified value' only xsd:boolean
         subClassOf 'specifies value of' only 'neonate' 
 
-Each categorical value specification choice instance can potentially be interpretable as a boolean too.
+Any categorical value specification choice instance can potentially be interpretable as a boolean too.
 
 ## Ordinal
 
-[//]: # (It isn't easy in OWL to express order within a group of choices, except perhaps with a ranking data property within the group.)
+OBI does not currently have a recommendation about how to define an ordered categorical variable. A ranking data property for each choice could be used; or potentially previous/next relations could be established between choices.
 
 ## Numeric
 
 Currently all numeric value specifications are handled under the [`scalar value specification`](http://purl.obolibrary.org/obo/OBI_0001931) term, which implies that each must have a unit as well. 
 
-The xml:decimal datatype forms the general basis of more specific integer and float datatypes; numeric conversion appears to be smooth between these types. Any number type can be paired with a unit as described below. 
+ OWL introduced the owl:real data type as the most generic numeric type, and owl:rational as its subbordinate. Under owl:rational is xml:decimal, the general basis of more specific integer and float datatypes; numeric conversion appears to be smooth between these types. Any number type can be paired with a unit as described below. 
 
 OBI currently does not provide functionality for dealing with numeric precision or error range. 
 
