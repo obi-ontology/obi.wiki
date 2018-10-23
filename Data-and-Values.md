@@ -23,12 +23,17 @@ OBI has adopted the Information Artifact Ontology's **[`Information Content Enti
 
 <img align="right" src="figs/data_iao_branch.png">
 
-The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction.  To establish some constraints on what a singular data item (aka datum) can have for a value, OBI introduces an ICE subclass called **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value.
+The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction.  To establish constraints on what a singular data item (aka datum) can have for a value, OBI introduces an ICE subclass called **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value. 
 
-OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. 
-Measurement datums and value specifications are independent classes, with measurement datums (or any ICE term) allowed a parallel value specification via the [`has value specification`](http://purl.obolibrary.org/obo/OBI_0001938) object property. (Past discussion on these two classes is at [#870](https://github.com/obi-ontology/obi/issues/870), [#945](https://github.com/obi-ontology/obi/issues/945) and [#833](https://github.com/obi-ontology/obi/issues/833)). Thus an `age measurement datum` would be linked to a decimal number value specification which could detail the unit - year, month, day etc. of the measure.
+OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail.
 
-Assays that result in a particular value specification, such as age in years, may be achieving this by contextually different measurement datums, for example the `age since planting measurement datum` could have more specific assays that calculate or estimate by tree ring count, carbon 14 analysis, planting date, height of species etc. A measurement datum of course is enriched by [`output of`](http://purl.obolibrary.org/obo/RO_0002353) relations to the process(es) that generated it, and in that case, is also provided with a context that has implications for what it is about.
+<img align="right" src="figs/data_item_branch.png">
+
+A measurement datum (or any ICE term) is allowed a parallel value specification via the [`has value specification`](http://purl.obolibrary.org/obo/OBI_0001938) object property. (For past discussion on this, see [#870](https://github.com/obi-ontology/obi/issues/870), [#945](https://github.com/obi-ontology/obi/issues/945) and [#833](https://github.com/obi-ontology/obi/issues/833)).  Thus an `age measurement datum` would be linked to a decimal number value specification which could detail the unit - year, month, day etc. of the measure.
+
+
+
+Assays that result in a particular value specification, such as age in years, may be achieving this by contextually different measurement datums, for example the `age since planting measurement datum` could have more specific assays that calculate or estimate by tree ring count, carbon 14 analysis, planting date, height of species etc. A measurement datum is enriched by [`output of`](http://purl.obolibrary.org/obo/RO_0002353) relations to the process(es) that generated it, thus providing a context that has implications for what it is about.
 
 A value specification's primary aboutness is expressed using the **[`specifies value of`](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[`mass value specification`](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : `specifies value of` some [`mass`](http://purl.obolibrary.org/obo/PATO_0000125)". In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and 'is quality of' eye and 'is about' Patient123". 
 
@@ -53,14 +58,13 @@ One advantage of having value specifications is that they reduce the need for a 
 # Data Types
 Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work.  Some examples are expressed directly in OBI, while others can be constructed in an application ontology that draws on OBI components.  Recognizing that OWL isn't suitable for doing all types of validation, we have shown how value specifications can be enhanced with basic numeric range and string content restrictions.
 
-Each of the datatypes below is described for use in the singular case; a collection of datums of a given data type is called a [`data set`](http://purl.obolibrary.org/obo/IAO_0000100), which if numeric is amenable to statistical calculations, like a numeric spreadsheet column. It is appropriate to connect value specification instances to such a data set using the [`member of`](http://purl.obolibrary.org/obo/RO_0002350) relation.
 
 ## String
 An OWL data property can hold a string as a plain literal with an optional language tag (see [here](https://www.w3.org/2007/OWL/wiki/PlainLiteral) ). This enables constraints on string length and its contents (by way of regular expressions).  
 
 For example a US Zip Code is a string of 5 digits (stored as a string to anticipate compatibility with its Zip+4 extension). One could construct the following representation:
 
-[//]: # (    Class: 'string value specification'
+[//]: # (        Class: 'string value specification'
         subClassOf 'has specified value' only xsd:string
 )
 [//]: # (        subClassOf 'string value specification')
@@ -262,6 +266,10 @@ If a more complex model of date/time is required, the "Time Ontology in OWL"<sup
 Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>6</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
+
+# Data Sets
+
+A collection of datums of a given data type is called a [`data set`](http://purl.obolibrary.org/obo/IAO_0000100). A numeric data set (like a numeric spreadsheet column) can have statistical calculations performed on it by using an RDF query language like [SPARQL](https://en.wikipedia.org/wiki/SPARQL).  The [`member of`](http://purl.obolibrary.org/obo/RO_0002350) relation can connect datum or value specification instances to such a data set.
 
 ***
 References: 
