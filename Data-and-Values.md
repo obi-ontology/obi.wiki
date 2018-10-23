@@ -39,7 +39,7 @@ Different assays may output the same datum and value specification combination. 
 A value specification's primary aboutness is expressed using the **[`specifies value of`](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[`mass value specification`](http://purl.obolibrary.org/obo/OBI_0001929) subClassOf : generally `specifies value of` some [`mass`](http://purl.obolibrary.org/obo/PATO_0000125)", as shown below. An instance of the VS `specifies value of` an instance of the mass quality which inheres in John. The VS instance has a kilogram unit, and a decimal value of 70.0 .
 
 <img align="right" src="figs/data_john_mass.png">
-([full-sized image](figs/data_john_mass.png))
+([full-sized image](https://raw.githubusercontent.com/wiki/obi-ontology/obi/figs/data_john_mass.png))
 
 In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and 'is quality of' eye and 'is about' Patient123". 
 
