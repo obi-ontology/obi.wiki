@@ -1,6 +1,8 @@
 [//]: # (Please put comments like this one into the text to communicate with other OBI-ers)
 
 * [Introduction](#introduction)
+   * [Value specifications vs data properties](#value-specifications-vs-data-properties)
+   * [Time stamped datums](#time-stamped-datums)
 * [Data Types](#data-type)
    * [String](#string)
    * [Categorical](#categorical)
@@ -16,7 +18,7 @@
    * [Duration](#duration)
    * [Datetime](#datetime)
    * [Missing values and other metadata](#missing-values-and-other-metadata)
-
+   * ["Other" values](#Other-values)
 
 # Introduction
 
@@ -42,17 +44,9 @@ A value specification's primary aboutness is expressed using the **[`specifies v
 
 ([full-sized image](figs/data_john_mass.png))
 
-In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and 'is quality of' eye and 'is about' Patient123". 
+In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and `is quality of` eye and `is about` Patient123". 
 
 However, the defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
- 
-# Basic Implementation Issues: RDF, OWL, etc. 
-
-[//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
-
-OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). 
-
-In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
 
 # Value specifications vs data properties
 
@@ -67,6 +61,15 @@ A data property doesn't support a relevant time of measurement value.  For examp
 # Time stamped datums
 
 OBI's preferred measurement datum and value specification approach can be enhanced with time data points in a few ways.  Assays and other processes can be marked with start and/or stop times, and therefore any specified output would have those time points to mark its relevance [*using which relations?*]. Currently a `time stamped measurement datum` exists to associate time directly with a datum rather than the process that led to it; however this older term is under discussion as it needs clarification.
+
+# Basic Implementation Issues: RDF, OWL, etc. 
+
+[//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
+
+OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). 
+
+In addition to reasoning prowess, using an OWL ontology to detail types of assay data - parameters, measurables, independent and dependent variables - will encourage standardization of their usage, enable experimental reproducibility, and facilitate data exchange and conversion.
+
 
 # Data Types
 
@@ -279,9 +282,12 @@ Often a need for date obfuscation arises when dealing with confidential data poi
 If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>4,5</sup> may suffice. 
 
 # Missing values and other metadata
+
 Data sources likely have a variety of ways to mark missing values. A food database example: “When the content of a food for a component is not known, a hyphen stands in place of the number. It is important for users to take into account these missing values and not to consider them as zero”<sup>6</sup>.  Currently, a simple way to express this is to have an instance of a value specification, but no 'has specified value' data property for it.
 
 Other metadata may need to be marked e.g. how to deal with: “In some cases, a component is detected in the food matrix, but it cannot be quantified precisely. The analytical result can therefore be considered as ‘trace’.” Another case is where a data item exists but has been obfuscated for privacy reasons.  OBI does not currently have a metadata standard that addresses these cases.
+
+# "Other" values
 
 # Data Sets
 
