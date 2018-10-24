@@ -22,9 +22,9 @@
 
 OBI has adopted the Information Artifact Ontology's **[`Information Content Entity`](http://purl.obolibrary.org/obo/IAO_0000030)** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **[`is about`](http://purl.obolibrary.org/obo/IAO_0000136)** object relations to other entities which define its _aboutness_, for example, a "[`minimal inhibitory concentration`](http://purl.obolibrary.org/obo/OBI_0001514) `is about` some [`dose response curve`](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[`age since planting measurement datum`](http://purl.obolibrary.org/obo/OBI_0001156) `is about` some [`Spermatophyta`](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the target of an `is about` relation is a quality then one may see an `is about` sub-property called [`is quality measurement of`](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[`length measurement datum`](http://purl.obolibrary.org/obo/IAO_0000408) `is quality measurement of` some [`length`](http://purl.obolibrary.org/obo/PATO_0000122) ".
 
-<img align="right" src="figs/data_iao_branch.png">
-
 *Note that a [figs/data_obi_draw.io.xml](figs/data_obi_draw.io.xml) file holds the diagrams in this section. It is provided in a [draw.io](http://draw.io) diagram format for reuse in ontology design work.*
+
+<img align="right" src="figs/data_iao_branch.png">
 
 The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction. OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. One can model processes, inputs, and outputs without having to reference the "data" layer of value specifications.
 
@@ -56,9 +56,15 @@ In addition to reasoning prowess, using an OWL ontology to detail types of assay
 
 # Value specifications vs data properties
 
-One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a 'has age' data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - 'age since planting' etc. (In this view a data property is analogous to a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes.)
+<img align="right" src="figs/data_john_data_properties.png">
 
-[diagram]
+One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a `has age` data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - `age since planting` etc. In this view a data property is analogous to a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes. 
+
+Data property values don't support units directly. In the example diagram of John's data properties, is the `has weight` decimal value given in kilos or grams? Is height in meters or cm? Either assumptions are made about units associated with a data property, or a second set of data properties must be created to capture unit info.  Value specifications allow units to be expressed explicitly.
+
+Similarly, a data property doesn't support a relevant time of measurement value.  For example in the "_John" diagram, when was his `has height` observed, and was it the same time as `has weight`, such that an accurate BMI can be calculated?  Time differentiated data is rather complex to model in OWL, so a pragmatic approach, if workable, is to only load data into an OWL reasoner platform that doesn't need to be differentiated by time. In the BMI example, we could assume height and weight data properties are adequately close in time that any derivative calculations are appropriate. 
+
+OBI's preferred measurement datum and value specification approach can be enhanced with time data points in a few ways.  Assays and other processes can be marked with start and/or stop times, and therefore any specified output would have those time points to mark its relevance. Currently a `time stamped measurement datum` exists to associate time directly with a datum rather than the process that led to it; however this older term is under discussion as it needs clarification.
 
 # Data Types
 Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work.  Some examples are expressed directly in OBI, while others can be constructed in an application ontology that draws on OBI components.  Recognizing that OWL isn't suitable for doing all types of validation, we have shown how value specifications can be enhanced with basic numeric range and string content restrictions.
@@ -127,7 +133,7 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
 
 However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. 
 
-In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard [`histologic grade according to AJCC 7th edition`](http://purl.obolibrary.org/obo/OBI_0002205). Here the value specification class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes situated within their own hierarchic context. 
+In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard [`histologic grade according to AJCC 7th edition`](http://purl.obolibrary.org/obo/OBI_0002205).  Here the value specification class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes situated within their own hierarchic context. 
 
 Alternately one could use the `specifies value of` relation to point to existing categorical choices (qualities, etc.):
 
