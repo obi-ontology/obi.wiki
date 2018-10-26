@@ -28,9 +28,9 @@ OBI has adopted the Information Artifact Ontology's **[`Information Content Enti
 
 <img align="right" src="figs/data_iao_branch.png">
 
-The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction. OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. One can model processes, inputs, and outputs without having to reference the "data" layer of value specifications.
+The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction. OBI also has a [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class intended to name and model the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. One can model processes, inputs, and outputs without having to reference a "data" layer of value specifications.
 
-To establish constraints on what a singular data item (aka datum) can have for a value, OBI introduces a **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) class which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value. 
+To establish constraints on what a singular data item (aka datum) can have for a value, OBI introduces a **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) class which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value. A value specification details allowable values for a given purpose; in contrast, a data item references the process that generated it.
 
 <img align="right" src="figs/data_item_branch.png">
 
@@ -52,11 +52,13 @@ However, the defining characteristic of an `Information Content Entity` is that 
 
 <img align="right" src="figs/data_john_data_properties.png">
 
-One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a `has age` data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - `age since planting` etc. In this view a data property is analogous to a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes.   
+One advantage of having value specifications is that they reduce the need for a plethora of data properties. Rather than establish a `has age` data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - `age since planting` etc. In this view a data property is analogous to a kind of compressed and semantically opaque value specification because its semantic detail is limited to data property attributes. 
 
 Data property values don't support units directly. In the example diagram of John's data properties, is the `has weight` decimal value given in kilos or grams? Is height in meters or cm? Either assumptions are made about units associated with a data property, or a second set of data properties must be created to capture unit info.  Value specifications allow units to be expressed explicitly.
 
 A data property doesn't support a relevant time of measurement value.  For example in the "_John" diagram, when was his `has height` observed, and was it the same time as `has weight`, such that an accurate BMI can be calculated?  Time differentiated data is rather complex to model in OWL, so a pragmatic approach, if workable, is to only load data into an OWL reasoner platform that doesn't need to be differentiated by time. In the BMI example, we could assume height and weight data properties are adequately close in time that any derivative calculations are appropriate. 
+
+For these reasons, OBI has a very small number of data properties, and a large and growing number of measurement datums.
 
 # Time stamped datums
 
@@ -137,7 +139,7 @@ Categorical choice lists or trees of ontology terms (e.g. of organism taxonomy, 
         subClassOf 'categorical value specification'
         subClassOf 'has specified value' only handedness 
 
-However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI" but this then requires some other mechanism for validating categorical values. 
+However, this is not permitted in OWL since **`has specified value`** data property can only have a literal on the right side. The target could be expressed simply as "`has specified value` only xsd:anyURI", thus allowing values like xsd:anyURI [right-handedness](http://purl.obolibrary.org/obo/PATO_0002203) but this then requires some validation mechanism external to an OWL reasoner for limiting categorical values. The Class doesn't indicate what the choices are.
 
 In a different approach, an OBI example using categorical value specification focuses on describing a tumor grading standard [`histologic grade according to AJCC 7th edition`](http://purl.obolibrary.org/obo/OBI_0002205).  Here the value specification class has individuals which are each interpreted as grades, and which could potentially be augmented with data properties that detail their assessment differentiae.  This approach is suited to cases where selections are not already established (and would not be in the future) as ontology classes situated within their own hierarchic context. 
 
