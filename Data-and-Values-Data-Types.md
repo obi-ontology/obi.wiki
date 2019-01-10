@@ -14,10 +14,13 @@
         * [Units](#units)
     * [Duration](#duration)
     * [Datetime](#datetime)
+* [Time-stamped datums](#time-stamped-datums) 
 * [Missing values and other metadata](#missing-values-and-other-metadata)
 * ["Other" values](#Other-values)
 
 # Data Types
+
+OWL inherits most of RDF's ability to specify XML string, numeric, datetime, and URI datatype values as data properties of an entity, and can compare data properties across entities (see [here](https://www.w3.org/TR/xmlschema-2/) and [here](https://www.w3.org/TR/swbp-xsch-datatypes)).  OWL can also be used to specify constraints on string value length and content, and can specify numeric bounds on numbers.  OBI currently focuses on reuse of RDF/XML datatypes to capture experimental data.  Those who need further functionality may find other datatype representations useful (e.g. [here](https://www.sciencedirect.com/science/article/pii/S0020025515005800)). 
 
 Here a handful of the primitive datatypes from RDF which are used in OWL are discussed. The possibility of [user defined datatypes](https://www.w3.org/TR/swbp-xsch-datatypes/#sec-userDefined) is avoided in favour of using enhanced value specifications to do the same work.  Some examples are expressed directly in OBI, while others can be constructed in an application ontology that draws on OBI components.  Recognizing that OWL isn't suitable for doing all types of validation, we have shown how value specifications can be enhanced with basic numeric range and string content restrictions.
 
@@ -225,6 +228,11 @@ Of XML's native date/time datatypes, OWL has currently adopted [xsd:date](http:/
 Often a need for date obfuscation arises when dealing with confidential data points. Pairing a unit such as year, month, day, hour etc. can convey the semantic granularity of the given xsd:datetime but won't have an effect on reasoner equality test, so the remainder of the datetime components need to be the same (zero'ed out for example) in order for an equality constraint to succeed.  This could be done as a pre-processing step.
 
 If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>4,5</sup> may suffice. 
+
+
+# Time stamped datums
+
+OBI's preferred datum, quality, and value specification approach can be enhanced with time data points in a few ways.  Assays and other processes can be marked with start and/or stop times, and therefore any specified output would have those time points to mark its relevance [*using which relations?*]. Currently a `time stamped measurement datum` exists to associate time directly with a datum rather than the process that led to it; however this older term is under discussion as it needs clarification.
 
 # Missing values and other metadata
 
