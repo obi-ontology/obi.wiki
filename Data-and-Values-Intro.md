@@ -1,39 +1,70 @@
 [//]: # (Please put comments like this one into the text to communicate with other OBI-ers)
 
-* [Introduction](#introduction)
+* [Introduction](#introduction-to-obi-process-and-data-modelling)
+* [Data Collection](##data-collection)
     * [Value specifications vs data properties](#value-specifications-vs-data-properties)
     * [Time stamped datums](#time-stamped-datums)
 
 
 # Introduction to OBI process and data modelling
 
-*One of OBI's objectives, to model the logical structure of experimental assays, requires a closer study of process inputs and outputs, entity attributes, and the real-world data being collected or simulated. Below we introduce the general framework for describing processes, related datums, and data collection specifications. Note that a [figs/data_obi_draw.io.xml](figs/data_obi_draw.io.xml) file holds the diagrams in this section. It is provided in a [draw.io](http://draw.io) diagram format for reuse in ontology design work.*
+*One of OBI's missions, to model the logical structure of experimental assays, requires a close study of entity attributes, processes and their participants, and data being collected. Below we introduce the general framework for describing processes, datums used as process input or output, and data collection specifications. Some stakeholders are involved only in process modelling in order to document study design and/or protocol details as metadata; others are turning to OBI ontology to provide standardization of data collection and exchange; software developers will require knowledge in both these areas in order to provide the next generation of integration tools. We aim to provide analysis approaches and diagrams to satisfy these needs.*
 
-OBI has adopted the Information Artifact Ontology's **[`Information Content Entity`](http://purl.obolibrary.org/obo/IAO_0000030)** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>. Any ICE class may have **[`is about`](http://purl.obolibrary.org/obo/IAO_0000136)** object relations to other entities which define its _aboutness_, for example, a "[`minimal inhibitory concentration`](http://purl.obolibrary.org/obo/OBI_0001514) `is about` some [`dose response curve`](http://purl.obolibrary.org/obo/OBI_0001172)"; an "[`age since planting measurement datum`](http://purl.obolibrary.org/obo/OBI_0001156) `is about` some [`Spermatophyta`](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things). If the target of an `is about` relation is a quality then one may see an `is about` sub-property called [`is quality measurement of`](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[`length measurement datum`](http://purl.obolibrary.org/obo/IAO_0000408) `is quality measurement of` some [`length`](http://purl.obolibrary.org/obo/PATO_0000122) ".
+Note that the diagrams in this section are contained in a [figs/data_obi_draw.io.xml](figs/data_obi_draw.io.xml) file, in [draw.io](http://draw.io) diagram format for reuse in ontology design work.  Most of the diagrams below skip relation cardinality details (e.g. "some|all|max 3|only"), but these will be detailed in code examples.*
+
+*In synchronization with BFO, OBI divides references about study design and assay things into roughly four domains - **[`material entities`](http://purl.obolibrary.org/obo/BFO_0000040)**, their observable **[`qualities`](http://purl.obolibrary.org/obo/BFO_0000019)**, `processes`, and `information artifacts`, which all show up in process and data modelling.  Under material entity we find OBI's **[`organism`](http://purl.obolibrary.org/obo/OBI_0100026)** - the usual focus of biomedical investigations. Organism related terms - whether in OBI or in other ontologies that cover taxonomic, anatomic, developmental, pathological, environmental etc. aspects - will likely occur in study design objectives, protocols and experimental observations.  
+
+## Material entity properties
+
+<img align="right" src="figs/data_john_mass_entity_property.png">
+
+*We use "**entity property diagrams**" to show material entities and object properties linking to qualities, as well as class-subclass relations, which together illustrate the "terminological component" (Tbox) content of an ontology. An optional rose-tinted box may be provided to illustrate how to compose instances of classes and relations - this is "assertion component" (Abox) content. Abox content can form the bulk of a triple-store graph, with the reasoning axioms of related ontologies added separately when validation of data structures and models is desired.* 
+
+*In this example, a material entity is shown to be the "bearer of" some mass. (This axiom is not currently in OBI but is included to show how this could enhance reasoning capability.)  "[Bearer of](http://purl.obolibrary.org/obo/RO_0000053)" is a generic object property existing between a BFO independent continuent entity (the bearer) and a dependent continuent (i.e. something that depends on the existence of its continuent).  We then state that "John" is an instance of Homo sapiens, and bears an instance of mass (or mass quality) that can then be referred to by other expressions.*
+
+## Information Content Entities
+
+*All information items that are derived from material entities - that is, statements that use this vocabulary to make factual claims about an entity - would fall under the domain of* **[`information content entity`](http://purl.obolibrary.org/obo/IAO_0000030)** (ICE), very generally defined as a type of entity which bears information about something<sup>1</sup>.  Any ICE class may have **[`is about`](http://purl.obolibrary.org/obo/IAO_0000136)** object relations that connect it to other material entities or ICEs which define its _aboutness_.  Aboutness axioms should reinforce the content of term definitions.  Examples: an "[`age since planting measurement datum`](http://purl.obolibrary.org/obo/OBI_0001156) `is about` some [`Spermatophyta`](http://purl.obolibrary.org/obo/NCBITaxon_58024)" (among other things); a "[`minimal inhibitory concentration`](http://purl.obolibrary.org/obo/OBI_0001514) `is about` some [`dose response curve`](http://purl.obolibrary.org/obo/OBI_0001172)", another ICE.
+
+[//]: # (The defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.)
 
 <img align="right" src="figs/data_iao_branch.png">
 
-The `Information Content Entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs (measurement / prediction / transformation datums) of processes / equipment / human interaction. OBI distinguishes some singular types of data items, called "datums", as follows:
+The `information content entity` **[`data item`](http://purl.obolibrary.org/obo/IAO_0000027)** class holds singular entities or collections of entities that specifically record inputs or outputs of processes / equipment / human interaction. OBI distinguishes the following singular types of data items, called "datums", as follows:
 
 * A [`measurement datum`](http://purl.obolibrary.org/obo/IAO_0000109) class names and models the datum outputs of an assay, and their contextual semantics while avoiding the value specification level of detail. 
 * A [`settings datum`](http://purl.obolibrary.org/obo/IAO_0000140) class which enables modeling an apparatus control input.
-* A [`predicted data item`](http://purl.obolibrary.org/obo/OBI_0302867) class that applies to datums that are output from a [`prediction`](http://purl.obolibrary.org/obo/OBI_0302910) process.  
+* A [`predicted data item`](http://purl.obolibrary.org/obo/OBI_0302867) class that applies to output of a [`prediction`](http://purl.obolibrary.org/obo/OBI_0302910) process.
 
-<img align="right" src="figs/data_john_mass_entity_property_view.png">
+## Process modelling
 
-*Datums are usually engineered to describe qualities or other observables about entities. We will use an example person, "John", to illustrate. The example "**entity property diagram**" to right shows some OBI terms along with a light blue box containing instances of classes and some relations that together represent how to logically reference "John's mass". It shows that all material entities are the "bearer of" some mass. (Note that this axiom is not currently in OBI, but is included in the diagram to show how this could enhance reasoning capability.)  "[Bearer of](http://purl.obolibrary.org/obo/RO_0000053)" is a generic object property existing between a BFO independent continuent entity (the bearer) and a dependent continuent (i.e. something that depends on the existence of a continuent). "John" is an instance of Homo sapiens, and is allowed to bear an instance of mass (or mass quality) that we can then refer to.*
+<img align="right" src="figs/data_john_mass_process.png">
 
-<img align="right" src="figs/data_john_mass_process_view.png">
+*A "**process / datum model diagram**" shows how a datum which describes some quality or other observable can be an input or output of some process. Here a "mass measurement assay" takes in John as an input (standing on a scale, say), and outputs a "mass measurement datum" which is connected as a quality measurement of John's mass. In this way a process modeller can work at a more abstract level, avoiding references to specific protocols involving, say, units of measure.*
 
-*A "**process / datum model diagram**" shows how a datum which describes some quality or other observable, like "John's mass", can be an input or output to some process. Here a "mass measurement assay" takes in John as an input (standing on a scale, say), and outputs a "mass measurement datum" which is connected as a quality measurement of John's mass. In this way more abstract process modelling (which doesn't involve references to specific protocols involving, say, units of measure) can be carried out.*
+If the target of an `is about` relation is a quality then one may see an `is about` sub-property called [`is quality measurement of`](http://purl.obolibrary.org/obo/IAO_0000221) used, for example "[`mass measurement datum`](http://purl.obolibrary.org/obo/IAO_0000414) `is quality measurement of` only [`mass`](http://purl.obolibrary.org/obo/PATO_0000125) ".
 
 <img align="right" src="figs/data_item_branch.png">
 
-Different assays may output the same datum and value specification combination.  For example an `age since planting measurement datum` and its `age in years` VS could be output from assays that calculate or estimate by tree ring count, carbon 14 analysis, planting date, height of species etc. A measurement datum is enriched by [`output of`](http://purl.obolibrary.org/obo/RO_0002353) relations to the process(es) that generated it, thus providing a context that has implications for what it is about.
+*Different assays may output the same datum and value specification combination.  For example an `age since planting measurement datum` and its `age in years` value specification could be output from assays that calculate or estimate by tree ring count, carbon 14 analysis, planting date, height of species etc.  It is up to an ontology implementer to define a more specific process as a sub-class of an existing general process if needed; if it falls within the scope of OBI, it may be candidates for inclusion.  A measurement datum that is enriched by an [`output of`](http://purl.obolibrary.org/obo/RO_0002353) relation to a process that generated it thus carries implications for what it is about.**
+
+<br clear="both">
+
+<img align="right" src="figs/data_processed_material.png">
+
+*Processes don't necessarily generate information products.  The OBI [`material processing`](http://purl.obolibrary.org/obo/OBI_0000094) class covers many kinds of process such as sample preparation, manufacturing, staining, etc. `processed specimen` is likely needed as part of experimental protocol modeling involving biosamples. It is still a material entity, not a `data item` which an assay ultimately yeilds.*
+
+*The assay diagram below details axioms that enable types of assay to inherit  requirements: [paraphrasing] that an assay input is a material entity playing an evaluant role. The output of the assay is said to be about that evaluant.*
+
+<img align="right" src="figs/data_assay_2.png">
+
+<br clear="both"/>
+
+##Data Collection
+
+*This brings us to the collection of data - where specific protocols or instruments are used, generating data on particular scales and scientific units. Here a "**data collection diagram**" is useful for showing a given observation's type of variable, and permitted units. This diagram and modelling approach can exist independently of the process model described above, but is designed to fit seamlessly with it as well. It can be useful as tabular data column metadata.*
 
 <img align="right" src="figs/data_john_mass_data_collection.png">
-
-*This brings us to the collection of data - where specific protocols or instruments are used, generating data on particular scales and scientific units. Here a "**data collection diagram**" is useful for showing a given observation's type of variable, and permitted units.
 
 To establish constraints on what a datum can have for a value, OBI introduces a **[`value specification`](http://purl.obolibrary.org/obo/OBI_0001933)** (VS) class which can express those constraints in axioms (for example string length, pertinent units, or valid categorical choices). An instance of a value specification can have a **[`has specified value`](http://purl.obolibrary.org/obo/OBI_0002135)** data property that holds its literal value. A value specification details allowable values for a given purpose; in contrast, a data item references the process that generated it. One can model processes, inputs, and outputs without having to reference a "data" layer of value specifications. Conversely, one can have data about entities which bear various qualities, and their value specifications, without necessarily having connections to a model layer of processes and datums. 
 
@@ -41,13 +72,14 @@ The connection between a datum (or any ICE term) and a value specification is ac
 
 A value specification's primary aboutness is expressed using the **[`specifies value of`](http://purl.obolibrary.org/obo/OBI_0001927)** object relation.  For example "[`mass value specification`](http://purl.obolibrary.org/obo/OBI_0001929) `specifies value of` some [`mass`](http://purl.obolibrary.org/obo/PATO_0000125)", as shown below. An instance of the VS `specifies value of` an instance of the mass quality which inheres in John. The VS instance has a kilogram unit, and a decimal value of 70.0 .
 
+## A Combined View
+
 <img align="right" src="figs/data_john_mass.png">
 
 ([full-sized image](figs/data_john_mass.png))
 
 In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some color and `is quality of` eye and `is about` _patient123". 
 
-The defining characteristic of an `Information Content Entity` is that it is 'about' something. Thus, the scope of the OBI representation of data is to capture the details and characteristics of the information, rather than the thing that it describes. This is a crucial scoping step in developing representations in OBI.
 
 # Value specifications vs data properties
 
