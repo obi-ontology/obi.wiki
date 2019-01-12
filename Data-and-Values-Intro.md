@@ -4,9 +4,8 @@
 * [Material entities and their properties](#material-entities-and-their-properties)
 * [Information content entities](#information-content-entities)
 * [Process modelling](#process-modelling)
-* [Data collection](#data-collection)
+* [Data value specification](#data-value-specification)
 * [A combined view](#a-combined-view)
-* [Value specifications vs data properties](#value-specifications-vs-data-properties)
 
 #Introduction to OBI process and data modelling
 
@@ -70,9 +69,9 @@ All ICEs are allowed a 'value specification' that records some pertinent categor
 
 *Different assays may output the same datum and value specification combination.  For example an [`age since planting measurement datum`](http://purl.obolibrary.org/obo/OBI_0001156) and integer year value specification could be output from assays that calculate or estimate by input tree ring count, carbon 14 analysis, planting date, height of species etc.  It is up to an ontology implementer to define a more specific process as a sub-class of an existing general process if needed; if it falls within the scope of OBI, it may be candidates for inclusion. Note that a subclass of measurement datum can have more specific aboutness implied by the specifics of the process that generated it.*
 
-##Data Collection
+##Data value specification
 
-*This brings us to the collection of data - where specific protocols or instruments are used, generating data on particular scales and scientific units.  One can have data about entities which bear various qualities, and their value specifications, without necessarily having connections to a model layer of processes and datums.  One can document tabular data column metadata independently of experimental protocol process descriptions that explain how the data was generated.  Here **data specification diagrams** are useful for showing a given observation's type of variable and permitted units. This diagram and modelling approach can exist independently of the process model described above, but is designed to fit seamlessly with it as well. 
+*This brings us to the collection of data - where specific protocols or instruments are used, generating data on particular scales and scientific units.  One can have data about entities which bear various qualities, and their value specifications, without necessarily having connections to a model layer of processes and datums.  One can document tabular data column metadata independently of experimental protocol process descriptions that explain how the data was generated.  Here **data specification diagrams** are useful for showing a given observation's type of variable and permitted units. This diagram and modelling approach can exist independently of the process model described above, but is designed to fit seamlessly with it as well.*
 
 <img align="right" src="figs/data_john_mass_data_collection.png">
 
@@ -82,9 +81,11 @@ A value specification's primary aboutness is expressed using the **[`specifies v
 
 The connection between a datum (or any ICE term) and a value specification is accomplished with the **[`has value specification`](http://purl.obolibrary.org/obo/OBI_0001938)** object property. Thus an `age measurement datum` would be linked to a numeric value specification which details the unit - year, month, day etc. of the measure. (For past discussion on this, see [#870](https://github.com/obi-ontology/obi/issues/870), [#945](https://github.com/obi-ontology/obi/issues/945) and [#833](https://github.com/obi-ontology/obi/issues/833)).  
 
-In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: "_vs1 `has specified value` some `brown` and `is quality measurement of` `eye` and `is about` _patient123". 
+In the case where a value specification is about the conjunction of a few different things, the aboutness target can be a precomposed term or instance of those components, with one component providing the primary type of the measure.  For example "eye color" is primarily about color - and so limited to ways that can be reported, but secondarily about the body part being observed, and finally - in the instance, references a particular organism being observed. An example value specification instance: 
 
-Explanations of the different types of categorical, numeric and datetime value specifications are contained in the `Data Types` documentation section.
+"_vs1 `has specified value` some `brown` and `is quality measurement of` `eye` and `is about` _patient123". 
+
+*Explanations of the different types of categorical, numeric and datetime value specifications are contained in the [`Data Types`](data-types.md) documentation. Background information on how the value specification concept was developed is [here](https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src/examples/development/data-prototype.pdf)*.
 
 ## A Combined View
 
@@ -94,38 +95,12 @@ A diagram that combines material entity, quality, process, data collection stand
 
 ([full-sized image](figs/data_john_mass.png))
 
-## Value specifications vs data properties
-
-<img align="right" src="figs/data_john_data_properties.png">
-
-One advantage of having value specifications about qualities and calculated data items is that the duo reduces the need for a plethora of data properties. Rather than establish a `has age` data property, we express a value specification about age.  Both hold a value, but the latter allows us to focus on defining the semantics of the quality 'age' and its subclasses - `age since planting` etc. In this view a data property is analogous to a kind of compressed and semantically opaque value specification because a data property's semantic detail is limited to a few attributes (functional, domain, and range constraints).
-
-Data property values don't support units directly. In the example diagram of John's data properties, is the `has weight` decimal value given in kilos or grams? Is height in meters or cm? Either assumptions are made about units associated with a data property, or a second set of data properties must be created to capture unit info.  Value specifications allow units to be expressed explicitly.
-
-A data property doesn't support a relevant time of measurement value.  For example in the diagram, when was John's `has height` observed, and was it the same time as `has weight`, such that an accurate BMI can be calculated?  Time differentiated data is rather complex to model in OWL, so a pragmatic approach, if workable, is to only load data into an OWL reasoner platform that doesn't need to be differentiated by time. In the BMI example, we could assume height and weight data properties are adequately close in time that any derivative calculations are appropriate. 
-
-For these reasons, OBI has a very small number of data properties (e.g. `has specified value`), and a larger and growing set of measurement / setting / prediction datums.
-
-# Basic Implementation Issues: RDF, OWL, etc. 
-
-[//]: # (OWL-driven reasoning and SPARQL querying can be applied to data represented in a graph to compare sets of specimen qualities or phenotypes like weight, length, life stage, handedness, and other dimensions.) 
-
 
 ***
 References: 
 
-* https://github.com/obi-ontology/obi-legacy-svn/blob/master/trunk/src/examples/development/data-prototype.pdf
+
 * https://mitpress.mit.edu/books/building-ontologies-basic-formal-ontology
 
 ***
 <sup>1</sup>The ability of an ICE to bear information depends on the coding scheme and medium it inheres in, hence it is a generically dependent continuant.
-
-<sup>2</sup>https://github.com/HajoRijgersberg/OM
-
-<sup>3</sup>http://qudt.org/
-
-<sup>4</sup>https://www.w3.org/2001/sw/BestPractices/OEP/Time-Ontology
-
-<sup>5</sup>https://www.w3.org/TR/owl-time/
-
-<sup>6</sup>https://ciqual.anses.fr/cms/sites/default/files/inline-files/TableCiqual2017_XML_docENG.pdf
