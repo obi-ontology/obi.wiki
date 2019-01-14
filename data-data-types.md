@@ -20,7 +20,6 @@
         * [Units](#units)
     * [Duration](#duration)
     * [Datetime](#datetime)
-* [Time-stamped datums](#time-stamped-datums) 
 * [Missing values and other metadata](#missing-values-and-other-metadata)
 * ["Other" values](#Other-values)
 
@@ -235,10 +234,6 @@ Often a need for date obfuscation arises when dealing with confidential data poi
 
 If a more complex model of date/time is required, the "Time Ontology in OWL"<sup>4,5</sup> may suffice. 
 
-
-# Time stamped datums
-
-OBI's preferred datum, quality, and value specification approach can be enhanced with time data points in a few ways.  Assays and other processes can be marked with start and/or stop times, and therefore any specified output would have those time points to mark its relevance [*using which relations?*]. Currently a `time stamped measurement datum` exists to associate time directly with a datum rather than the process that led to it; however this older term is under discussion as it needs clarification.
 
 # Missing values and other metadata
 

@@ -1,9 +1,10 @@
 * **[Home](Home)**
 * **[Core Model](Core-Model)**
     * [Core Classes](Core-Classes)
-    * [Data and Values - Intro](Data-and-Values-Intro)
-    * [Data and Values - Data Types](Data-and-Values-Data-Types)
-    * [Data and Values - How To](Data-and-Values-How To)
+    * [Data and Values - Intro](data-intro)
+    * [Data and Values - Data Types](data-data-types)
+    * [Data and Values - Time-Stamped Datums](data-time-stamped-datums)
+    * [Data and Values - How To](data-how-to)
 
 * **[Extended Class Definitions](Extended_Class_Definitions)**
 * **[Defining Your Own OBI Related Content](Defining_Your_Own_OBI_Related_Content)**
