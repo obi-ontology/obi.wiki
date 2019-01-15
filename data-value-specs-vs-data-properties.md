@@ -1,5 +1,5 @@
 
-## Value specifications vs data properties
+## Value specification vs data property
 
 <img align="right" src="figs/data_john_data_properties.png">
 
